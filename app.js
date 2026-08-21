@@ -102,6 +102,21 @@ function visibleFacilities(){ return state.facilities.filter(f=>f.map_pin); }
 function mapIndexById(id){ return visibleFacilities().findIndex(f=>f.id===id)+1; }
 function mapIndexBadge(id){ const n=mapIndexById(id); return n>0 ? `${n} 號` : "未標"; }
 
+let mobileSearchScrollTimer;
+function isMobileView(){ return window.matchMedia("(max-width: 960px)").matches; }
+function scrollResultsOnMobile({behavior="smooth", blur=false}={}){
+  if(!isMobileView() || !els.resultsPanel) return;
+  if(blur && document.activeElement===els.searchInput) els.searchInput.blur();
+  requestAnimationFrame(()=>{
+    els.resultsPanel.scrollIntoView({behavior, block:"start"});
+  });
+}
+function scheduleMobileResultScroll(){
+  clearTimeout(mobileSearchScrollTimer);
+  if(!isMobileView() || state.query.trim().length<2) return;
+  mobileSearchScrollTimer=setTimeout(()=>scrollResultsOnMobile({behavior:"smooth"}),550);
+}
+
 async function loadData(){
   const [facRes,storeRes] = await Promise.all([fetch("data/facilities.json"),fetch("data/stores.json")]);
   if(!facRes.ok || !storeRes.ok) throw new Error("資料檔載入失敗");
@@ -253,8 +268,13 @@ function setElderMode(enabled){
   els.elderModeBtn.textContent=enabled?"A− 一般字體":"A+ 大字模式"; localStorage.setItem("elderMode",enabled?"1":"0");
 }
 function bind(){
-  Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
-  els.searchForm.addEventListener("submit",e=>e.preventDefault());
+  Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsPanel:document.querySelector(".results-panel"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
+  els.searchForm.addEventListener("submit",e=>{
+    e.preventDefault();
+    clearTimeout(mobileSearchScrollTimer);
+    renderResults();
+    scrollResultsOnMobile({behavior:"smooth", blur:true});
+  });
   els.searchInput.addEventListener("input",()=>{
     // 每次開始新的文字搜尋，都先回到「全部百貨＋全部分類」。
     // 若這一輪想縮小範圍，再另外點百貨／分類即可。
@@ -263,6 +283,11 @@ function bind(){
     els.clearBtn.hidden=!state.query;
     syncUrl();
     renderResults();
+    scheduleMobileResultScroll();
+  });
+  els.searchInput.addEventListener("search",()=>{
+    clearTimeout(mobileSearchScrollTimer);
+    if(state.query.trim()) scrollResultsOnMobile({behavior:"smooth", blur:true});
   });
   els.clearBtn.addEventListener("click",()=>{
     els.searchInput.value=""; state.query=""; resetSearchFilters(); els.clearBtn.hidden=true; syncUrl(); renderResults(); els.searchInput.focus();
@@ -271,10 +296,12 @@ function bind(){
     const b=e.target.closest("button[data-q]");if(!b)return;
     resetSearchFilters();
     els.searchInput.value=b.dataset.q; state.query=b.dataset.q; els.clearBtn.hidden=false; syncUrl(); renderResults();
+    scrollResultsOnMobile({behavior:"smooth", blur:true});
   });
   els.showAllBtn.addEventListener("click",()=>{
     resetSearchFilters();
     state.query=""; els.searchInput.value=""; els.clearBtn.hidden=true; state.showAll=true; syncUrl(); renderResults();
+    scrollResultsOnMobile({behavior:"smooth", blur:true});
   });
   $("#openMapBtn").addEventListener("click",()=>els.mapDialog.showModal()); $("#closeMapBtn").addEventListener("click",()=>els.mapDialog.close());
   els.mapDialog.addEventListener("click",e=>{if(e.target===els.mapDialog)els.mapDialog.close();});

@@ -241,6 +241,7 @@ body.elder-mode .facility-card p{font-size:15px}
 @media(max-width:960px){
   .hero{position:static}
   .content-grid{grid-template-columns:1fr}
+  .results-panel{scroll-margin-top:12px}
   .map-panel{position:static;order:-1;top:auto}
   .facility-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .map-wrap{max-height:620px;overflow:hidden}
