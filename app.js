@@ -78,6 +78,9 @@ function storeShareUrl(s){
   u.searchParams.set("q",displayName(s)); u.searchParams.set("mall",s.facility);
   return u.toString();
 }
+function visibleFacilities(){ return state.facilities.filter(f=>f.map_pin); }
+function mapIndexById(id){ return visibleFacilities().findIndex(f=>f.id===id)+1; }
+function mapIndexBadge(id){ const n=mapIndexById(id); return n>0 ? `${n} 號` : "未標"; }
 
 async function loadData(){
   const [facRes,storeRes] = await Promise.all([fetch("data/facilities.json"),fetch("data/stores.json")]);
@@ -104,7 +107,8 @@ function initFilters(){
   for(const f of state.facilities){
     const count=state.stores.filter(s=>s.facility===f.id).length;
     if(!count && !["apple-sakae","donki-sakae"].includes(f.id)) continue;
-    els.facilityFilters.append(makeFilter(f.id, `${f.name_zh} ${count?`(${count})`:""}`));
+    const idx = mapIndexById(f.id);
+    els.facilityFilters.append(makeFilter(f.id, `${idx?`${idx}・`:""}${f.name_zh} ${count?`(${count})`:""}`));
   }
 }
 function makeFilter(id,label){
@@ -124,6 +128,7 @@ function setFacility(id, showStores=false){
   state.activeFacility=id; if(showStores) state.showAll=true;
   document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
   document.querySelectorAll(".map-pin").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
+  document.querySelectorAll(".legend-item").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
   if(id!=="all") showFacilityDetail(id);
   syncUrl(); renderResults();
 }
@@ -154,30 +159,46 @@ function renderResults(){
 }
 function renderStoreCard(s){
   const f=facilityById(s.facility)||{}; const g=groupForStore(s); const card=document.createElement("article"); card.className="result-card"; card.tabIndex=0;
-  const aliases=altNames(s); const source=s.source_url || f.shop_url || f.official_url;
-  card.innerHTML=`<div class="result-top"><div><div class="result-tags"><span class="category-pill">${g.icon} ${escapeHtml(g.label)}</span>${s.zone?`<span class="zone-pill">${escapeHtml(s.zone)}</span>`:""}</div><div class="result-name">${highlight(displayName(s),state.query)}</div>${aliases?`<div class="result-alt">${escapeHtml(aliases)}</div>`:""}</div><span class="floor-badge">${escapeHtml(s.floor||"樓層未標")}</span></div>
+  const aliases=altNames(s); const source=s.source_url || f.shop_url || f.official_url; const mapNo=mapIndexById(s.facility);
+  card.innerHTML=`<div class="result-top"><div><div class="result-tags"><span class="category-pill">${g.icon} ${escapeHtml(g.label)}</span>${mapNo?`<span class="mapno-pill">地圖 ${mapNo} 號</span>`:""}${s.zone?`<span class="zone-pill">${escapeHtml(s.zone)}</span>`:""}</div><div class="result-name">${highlight(displayName(s),state.query)}</div>${aliases?`<div class="result-alt">${escapeHtml(aliases)}</div>`:""}</div><span class="floor-badge">${escapeHtml(s.floor||"樓層未標")}</span></div>
     <div class="route-summary">
-      <div><span>🏬</span><b>${escapeHtml(f.name_zh||s.facility)}</b></div>
-      <div><span>🚇</span><b>${escapeHtml(f.exit||"入口資料未標")}</b></div>
+      <div class="route-row"><span class="route-icon">🏬</span><div class="route-text"><strong>${escapeHtml(f.name_zh||s.facility)}</strong><small>${mapNo?`榮商圈地圖第 ${mapNo} 號標記`:""}</small></div></div>
+      <div class="route-row"><span class="route-icon">🚇</span><div class="route-text"><strong>${escapeHtml(f.exit||"入口資料未標")}</strong><small>${escapeHtml(f.station||"")}</small></div></div>
     </div>
     <div class="route-line">${f.route?escapeHtml(f.route):""}</div>
-    <div class="result-actions"><button type="button" data-map>📍 地圖</button><button type="button" data-share>🔗 分享這家</button>${source?`<a href="${escapeHtml(source)}" target="_blank" rel="noopener">官方來源 ↗</a>`:""}</div>`;
-  const focus=()=>{showFacilityDetail(s.facility);highlightPin(s.facility)};
+    <div class="result-actions"><button type="button" data-map>🗺️ 看地圖</button><button type="button" data-share>🔗 分享這家</button>${source?`<a href="${escapeHtml(source)}" target="_blank" rel="noopener">官方來源 ↗</a>`:""}</div>`;
+  const focus=()=>{showFacilityDetail(s.facility);highlightPin(s.facility);};
   card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;focus();});
-  card.querySelector("[data-map]")?.addEventListener("click",e=>{e.stopPropagation();focus();els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"});});
+  card.querySelector("[data-map]")?.addEventListener("click",e=>{e.stopPropagation();focus();els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"});showToast(mapNo?`已定位到地圖 ${mapNo} 號`:`已定位到地圖`);});
   card.querySelector("[data-share]")?.addEventListener("click",e=>{e.stopPropagation();shareUrl(`${displayName(s)}｜名古屋榮購物攻略`,storeShareUrl(s));});
   return card;
 }
 function renderPins(){
-  for(const target of [els.mapPins,els.dialogMapPins]){target.innerHTML="";
-    state.facilities.filter(f=>f.map_pin).forEach((f,i)=>{const b=document.createElement("button");b.type="button";b.className="map-pin";b.dataset.id=f.id;b.dataset.name=f.name_zh;b.textContent=i+1;b.style.left=f.map_pin.x+"%";b.style.top=f.map_pin.y+"%";b.title=f.name_zh;b.addEventListener("click",()=>{setFacility(f.id,true);showFacilityDetail(f.id);if(target===els.dialogMapPins) els.mapDialog.close();});target.append(b);});
+  for(const target of [els.mapPins,els.dialogMapPins]){
+    target.innerHTML="";
+    visibleFacilities().forEach((f,i)=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="map-pin";
+      b.dataset.id=f.id;
+      b.dataset.name=`${i+1}｜${f.name_zh}`;
+      b.textContent=i+1;
+      b.style.left=f.map_pin.x+"%";
+      b.style.top=f.map_pin.y+"%";
+      b.title=`${i+1}. ${f.name_zh}`;
+      b.addEventListener("click",()=>{setFacility(f.id,true);showFacilityDetail(f.id);if(target===els.dialogMapPins) els.mapDialog.close();});
+      target.append(b);
+    });
   }
 }
-function highlightPin(id){document.querySelectorAll(".map-pin").forEach(b=>b.classList.toggle("active",b.dataset.id===id));}
+function highlightPin(id){
+  document.querySelectorAll(".map-pin").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
+  document.querySelectorAll(".legend-item").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
+}
 function renderMapLegend(){
   els.mapLegend.innerHTML="";
-  state.facilities.filter(f=>f.map_pin).forEach((f,i)=>{
-    const b=document.createElement("button"); b.type="button"; b.className="legend-item";
+  visibleFacilities().forEach((f,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="legend-item"; b.dataset.id=f.id;
     b.innerHTML=`<span>${i+1}</span>${escapeHtml(f.name_zh)}`;
     b.addEventListener("click",()=>{setFacility(f.id,true);showFacilityDetail(f.id);highlightPin(f.id);});
     els.mapLegend.append(b);
@@ -185,14 +206,16 @@ function renderMapLegend(){
 }
 function showFacilityDetail(id){
   const f=facilityById(id); if(!f)return;
-  els.selectedFacility.innerHTML=`<h3>${escapeHtml(f.name_zh)}</h3><span class="exit">🚇 ${escapeHtml(f.exit)}</span><p>${escapeHtml(f.route)}</p><p class="muted">${escapeHtml(f.station)}${f.address?` · ${escapeHtml(f.address)}`:""}</p>${f.note?`<p class="facility-note">${escapeHtml(f.note)}</p>`:""}${f.shop_url?`<p><a class="official-link" href="${escapeHtml(f.shop_url)}" target="_blank" rel="noopener">查看官方樓層／店鋪頁 ↗</a></p>`:""}`;
+  const idx=mapIndexById(id);
+  els.selectedFacility.innerHTML=`<h3>${idx?`<span class="facility-index">${idx}</span>`:""}${escapeHtml(f.name_zh)}</h3><span class="exit">🚇 ${escapeHtml(f.exit)}</span><p>${escapeHtml(f.route)}</p><p class="muted">${idx?`地圖第 ${idx} 號標記 · `:""}${escapeHtml(f.station)}${f.address?` · ${escapeHtml(f.address)}`:""}</p>${f.note?`<p class="facility-note">${escapeHtml(f.note)}</p>`:""}${f.shop_url?`<p><a class="official-link" href="${escapeHtml(f.shop_url)}" target="_blank" rel="noopener">查看官方樓層／店鋪頁 ↗</a></p>`:""}`;
 }
 function renderFacilityCards(){
   els.facilityCards.innerHTML="";
   for(const f of state.facilities){
+    const idx=mapIndexById(f.id);
     const c=document.createElement("article"); c.className="facility-card";
-    const img=f.map_pin?`<div class="facility-thumb" role="img" aria-label="${escapeHtml(f.name_zh)}在榮商圈地圖上的位置" style="background-image:url(assets/sakae-map.png);background-position:${f.map_pin.x}% ${f.map_pin.y}%"><span class="thumb-pin">●</span></div>`:`<div class="facility-thumb fallback">🏬</div>`;
-    c.innerHTML=`${img}<div class="facility-card-body"><h3>${escapeHtml(f.name_zh)}</h3><div class="exit">🚇 ${escapeHtml(f.exit)}</div><p>${escapeHtml(f.route)}</p><button type="button">看這館店家 →</button></div>`;
+    const img=f.map_pin?`<div class="facility-thumb" role="img" aria-label="${escapeHtml(f.name_zh)}在榮商圈地圖上的位置" style="background-image:url(assets/sakae-map.png);background-position:${f.map_pin.x}% ${f.map_pin.y}%"><span class="thumb-pin">${idx || '●'}</span></div>`:`<div class="facility-thumb fallback">🏬</div>`;
+    c.innerHTML=`${img}<div class="facility-card-body"><h3>${idx?`${idx}. `:""}${escapeHtml(f.name_zh)}</h3><div class="exit">🚇 ${escapeHtml(f.exit)}</div><p>${escapeHtml(f.route)}</p><button type="button">看這館店家 →</button></div>`;
     c.addEventListener("click",()=>{setFacility(f.id,true);els.searchSection.scrollIntoView({behavior:"smooth"});}); els.facilityCards.append(c);
   }
 }
@@ -205,7 +228,7 @@ function syncUrl(){
 }
 function setElderMode(enabled){
   document.body.classList.toggle("elder-mode",enabled); els.elderModeBtn.setAttribute("aria-pressed",String(enabled));
-  els.elderModeBtn.textContent=enabled?"A− 一般字體":"A+ 長輩大字"; localStorage.setItem("elderMode",enabled?"1":"0");
+  els.elderModeBtn.textContent=enabled?"A− 一般字體":"A+ 大字模式"; localStorage.setItem("elderMode",enabled?"1":"0");
 }
 function bind(){
   Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
