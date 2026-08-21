@@ -1,0 +1,293 @@
+[
+  {
+    "id": "central-park",
+    "name_zh": "Central Park 地下街",
+    "name_en": "Central Park",
+    "name_ja": "セントラルパーク",
+    "type": "地下街",
+    "station": "久屋大通站／榮站",
+    "route": "久屋大通站：南改札出站後立刻左轉就是 Central Park。榮站：北改札出站後右轉，走到前方通路再左轉，直走即可進入 Central Park。",
+    "exit": "久屋大通站南改札直結／榮站北改札步行連通",
+    "address": "名古屋市中区錦3-15-13先",
+    "official_url": "https://www.centralpark.co.jp/",
+    "shop_url": "https://www.centralpark.co.jp/search_kana/",
+    "map_pin": {
+      "x": 58.3,
+      "y": 18.3
+    }
+  },
+  {
+    "id": "oasis21",
+    "name_zh": "Oasis 21 綠洲21",
+    "name_en": "Oasis 21",
+    "name_ja": "オアシス21",
+    "type": "商場",
+    "station": "榮站",
+    "route": "地下鐵東山線／名城線「榮站」東改札出站後即到 Oasis 21；不需要先走到地面。名鐵「榮町站」也可由改札直接銜接。",
+    "exit": "榮站東改札出站即到（地下直結）",
+    "address": "名古屋市東区東桜1-11-1",
+    "official_url": "https://www.sakaepark.co.jp/",
+    "shop_url": "https://www.sakaepark.co.jp/shops/",
+    "map_pin": {
+      "x": 70.2,
+      "y": 29.0
+    }
+  },
+  {
+    "id": "mori-chikagai",
+    "name_zh": "森之地下街",
+    "name_en": "Sakae Mori no Chikagai",
+    "name_ja": "栄 森の地下街",
+    "type": "地下街",
+    "station": "榮站",
+    "route": "位於榮站正下方，依店家所在的北一番街、中央一番街、南一～四番街找位置。",
+    "exit": "榮站地下直結",
+    "address": "名古屋市中区栄3丁目・錦3丁目地下",
+    "official_url": "https://www.chikashin.com/town/sakae.html",
+    "shop_url": "https://www.chikashin.com/town/sakae.html",
+    "map_pin": {
+      "x": 58.2,
+      "y": 35.5
+    }
+  },
+  {
+    "id": "sakaechika",
+    "name_zh": "SakaeChika 榮地下街",
+    "name_en": "SakaeChika",
+    "name_ja": "サカエチカ",
+    "type": "地下街",
+    "station": "榮站",
+    "route": "SakaeChika 與榮站直結。找三越可走 S5／S6，或由 E／F 連絡口直接進三越 B1F、G 連絡口進 B2F；找 SKYLE／MELSA 可走 S7／S8，另有 C／D 連絡口直通館內。",
+    "exit": "榮站直結｜S5・S6三越方向｜S7・S8 MELSA方向",
+    "address": "名古屋市中区栄3丁目4番6号先",
+    "official_url": "https://sakaechika.com/",
+    "shop_url": "https://sakaechika.com/floor-map/",
+    "map_pin": {
+      "x": 37.0,
+      "y": 45.0
+    }
+  },
+  {
+    "id": "sunshine-sakae",
+    "name_zh": "Sunshine Sakae",
+    "name_en": "Sunshine Sakae",
+    "name_ja": "サンシャインサカエ",
+    "type": "商場",
+    "station": "榮站",
+    "route": "地下鐵「榮站」8號出口與 Sunshine Sakae 直接連通；看到 Sky-Boat 摩天輪就是建築物地標。",
+    "exit": "榮站8號出口直結",
+    "address": "名古屋市中区錦3-24-4",
+    "official_url": "https://www.sunshine-sakae.jp/",
+    "shop_url": "https://www.sunshine-sakae.jp/floor/index.html",
+    "map_pin": {
+      "x": 31.5,
+      "y": 40.0
+    }
+  },
+  {
+    "id": "maruei-galleria",
+    "name_zh": "Maruei Galleria 丸榮 Galleria",
+    "name_en": "Maruei Galleria",
+    "name_ja": "マルエイガレリア",
+    "type": "商場",
+    "station": "榮站",
+    "route": "從榮站進 SakaeChika 往西側／MELSA方向走，找到 S8 出口；官方標示「S8出口すぐ」，出入口旁即是 Maruei Galleria。",
+    "exit": "SakaeChika S8出口即到",
+    "address": "名古屋市中区栄3-3-1",
+    "official_url": "https://maruei-galleria.jp/",
+    "shop_url": "https://maruei-galleria.jp/?post_type=shop&s=",
+    "map_pin": {
+      "x": 23.0,
+      "y": 49.0
+    }
+  },
+  {
+    "id": "skyle-nova-melsa",
+    "name_zh": "SKYLE／SAKAE NOVA／MELSA",
+    "name_en": "SKYLE / SAKAE NOVA / MELSA",
+    "name_ja": "スカイル／サカエノバ／メルサ",
+    "type": "百貨商場",
+    "station": "榮站",
+    "route": "從榮站進 SakaeChika 往西南走，7號出口出來就是 SKYLE／SAKAE NOVA／MELSA；SakaeChika 的 C／D 連絡口也可分別直接銜接館內 B2F／B1F。",
+    "exit": "SakaeChika 7號出口即到",
+    "address": "名古屋市中区栄3-4-5",
+    "official_url": "https://skyle.jp/",
+    "shop_url": "https://skyle.jp/floor/",
+    "map_pin": {
+      "x": 34.2,
+      "y": 49.0
+    }
+  },
+  {
+    "id": "haera",
+    "name_zh": "HAERA（ハエラ）",
+    "name_en": "HAERA",
+    "name_ja": "HAERA（ハエラ）",
+    "type": "百貨商場",
+    "station": "榮站",
+    "route": "地下鐵東山線／名城線「榮站」直結。最簡單走法：東山線榮站西改札出站後立刻左轉，就是 HAERA 地下入口；名鐵榮町站也可經地下街前往。",
+    "exit": "榮站西改札直結（出改札立刻左轉）",
+    "address": "名古屋市中区錦3-25-1",
+    "official_url": "https://haera.parco.jp/",
+    "shop_url": "https://haera.parco.jp/floor/",
+    "map_pin": {
+      "x": 48.5,
+      "y": 38.0
+    },
+    "note": "2026-06-11新開幕；原上傳商圈圖製作時間較早，底圖未標示HAERA，本站以浮動標記補上。"
+  },
+  {
+    "id": "mitsukoshi",
+    "name_zh": "名古屋榮三越",
+    "name_en": "Nagoya Sakae Mitsukoshi",
+    "name_ja": "名古屋栄三越",
+    "type": "百貨",
+    "station": "榮站",
+    "route": "從榮站可全程走地下街。進 SakaeChika 後，E／F 連絡口可直接進名古屋榮三越 B1F，G 連絡口可進 B2F；若要走地面，16號出入口是三越方向。館內另有連絡通路通往 LACHIC。",
+    "exit": "SakaeChika E／F→B1F、G→B2F｜16號出口方向",
+    "address": "名古屋市中区栄3-5-1",
+    "official_url": "https://www.mitsukoshi.mistore.jp/nagoya.html",
+    "shop_url": "https://www.mitsukoshi.mistore.jp/nagoya/shop_search.html",
+    "map_pin": {
+      "x": 46.6,
+      "y": 52.0
+    }
+  },
+  {
+    "id": "lachic",
+    "name_zh": "LACHIC",
+    "name_en": "LACHIC",
+    "name_ja": "ラシック",
+    "type": "百貨商場",
+    "station": "榮站",
+    "route": "地下鐵東山線／名城線「榮站」由 16 號出入口方向步行；LACHIC 與名古屋榮三越有館內連絡通路，三越營業時間外該通路不可通行。",
+    "exit": "榮站16號出入口方向｜三越館內連通",
+    "address": "名古屋市中区栄3-6-1",
+    "official_url": "https://www.lachic.jp/",
+    "shop_url": "https://www.lachic.jp/floor/",
+    "map_pin": {
+      "x": 46.3,
+      "y": 58.6
+    }
+  },
+  {
+    "id": "chunichi-building",
+    "name_zh": "中日大樓",
+    "name_en": "Chunichi Building",
+    "name_ja": "中日ビル",
+    "type": "商場",
+    "station": "榮站",
+    "route": "從榮站往森之地下街南側的 13 號出口方向走；13號出口旁有中日大樓專用地下入口，可不出地面直接進館。",
+    "exit": "森之地下街13號出口旁地下入口（直結）",
+    "address": "名古屋市中区栄4-1-1",
+    "official_url": "https://chunichi-building.jp/",
+    "shop_url": "https://chunichi-building.jp/shop/",
+    "map_pin": {
+      "x": 67.4,
+      "y": 51.6
+    }
+  },
+  {
+    "id": "matsuzakaya",
+    "name_zh": "松坂屋名古屋店",
+    "name_en": "Matsuzakaya Nagoya",
+    "name_ja": "松坂屋名古屋店",
+    "type": "百貨",
+    "station": "矢場町站／榮站",
+    "route": "最方便是名城線「矢場町站」，由 5・6 號出口的地下通路直接進松坂屋；若從榮站出發，16號出口出來後沿大津通往南步行約5分鐘。",
+    "exit": "矢場町站5・6號出口地下直結／榮站16號",
+    "address": "名古屋市中区栄3-16-1",
+    "official_url": "https://www.matsuzakaya.co.jp/nagoya/",
+    "shop_url": "https://www.matsuzakaya.co.jp/nagoya/floor/",
+    "map_pin": {
+      "x": 46.3,
+      "y": 75.5
+    }
+  },
+  {
+    "id": "zero-gate",
+    "name_zh": "名古屋 ZERO GATE",
+    "name_en": "Nagoya ZERO GATE",
+    "name_ja": "名古屋ZERO GATE",
+    "type": "商場",
+    "station": "矢場町站",
+    "route": "從矢場町站往PARCO／大津通方向，5號出口出站後沿大津通西側往北步行約3分鐘；JUMP SHOP在1F。",
+    "exit": "矢場町站5號出口方向（約3分）",
+    "address": "名古屋市中区栄3-28-11",
+    "official_url": "https://zerogate.parco.jp/nagoya/",
+    "shop_url": "https://zerogate.parco.jp/nagoya/",
+    "map_pin": {
+      "x": 31.8,
+      "y": 88.7
+    }
+  },
+  {
+    "id": "parco",
+    "name_zh": "名古屋 PARCO",
+    "name_en": "Nagoya PARCO",
+    "name_ja": "名古屋PARCO",
+    "type": "百貨商場",
+    "station": "矢場町站",
+    "route": "名城線「矢場町站」與名古屋 PARCO 地下直接連通，雨天也不必先到地面。館別分西館、東館、南館與 midi，搜尋結果會標出館別＋樓層。",
+    "exit": "矢場町站地下直結",
+    "address": "名古屋市中区栄3-29-1",
+    "official_url": "https://nagoya.parco.jp/",
+    "shop_url": "https://nagoya.parco.jp/floor/",
+    "map_pin": {
+      "x": 43.8,
+      "y": 90.0
+    },
+    "note": "西館8F「新PARCOエンタPARK」將於2026-09-04開幕；南館仍營業至2027-02-28。"
+  },
+  {
+    "id": "apple-sakae",
+    "name_zh": "Apple 名古屋榮",
+    "name_en": "Apple Nagoya Sakae",
+    "name_ja": "Apple 名古屋栄",
+    "type": "路面店",
+    "station": "榮站／矢場町站",
+    "route": "位在大津通西側、松坂屋北側，從榮站沿大津通往南走。",
+    "exit": "榮站16號出口方向",
+    "address": "名古屋市中区栄3-17-15",
+    "official_url": "https://www.apple.com/jp/retail/nagoyasakae/",
+    "shop_url": "https://www.apple.com/jp/retail/nagoyasakae/",
+    "map_pin": {
+      "x": 34.2,
+      "y": 73.6
+    }
+  },
+  {
+    "id": "donki-sakae-3chome",
+    "name_zh": "唐吉訶德 榮三丁目店",
+    "name_en": "Don Quijote Sakae 3-chome",
+    "name_ja": "ドン・キホーテ 栄三丁目店",
+    "type": "路面店",
+    "station": "矢場町站／榮站",
+    "route": "位在大津通西側、PARCO與松坂屋西側一帶；從矢場町站步行約2分鐘，從榮站步行約7分鐘。",
+    "exit": "矢場町站方向（步行約2分）",
+    "address": "名古屋市中区栄3-27-13",
+    "official_url": "https://www.donki.com/",
+    "shop_url": "https://www.donki.com/",
+    "map_pin": {
+      "x": 25.5,
+      "y": 79.1
+    }
+  },
+  {
+    "id": "donki-sakae",
+    "name_zh": "唐吉訶德 榮本店",
+    "name_en": "Don Quijote Sakae Honten",
+    "name_ja": "ドン・キホーテ 栄本店",
+    "type": "路面店",
+    "station": "榮站",
+    "route": "榮站 1 號出口出來即到，24 小時營業資訊請以官方當日公告為準。",
+    "exit": "1號出口即到",
+    "address": "名古屋市中区錦3-17-15",
+    "official_url": "https://www.donki.com/store/shop_detail.php?shop_id=240",
+    "shop_url": "https://www.donki.com/store/shop_detail.php?shop_id=240",
+    "map_pin": {
+      "x": 31.8,
+      "y": 34.0
+    }
+  }
+]

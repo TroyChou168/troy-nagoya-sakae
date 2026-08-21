@@ -1,0 +1,6 @@
+{
+  "generated": "2026-08-21",
+  "mode": "bundled-curated-seed",
+  "count": 630,
+  "note": "Bundled data is ready for offline/static use. GitHub Actions attempts a weekly refresh from supported official facility directories and keeps the seed when a parser fails its safety threshold."
+}

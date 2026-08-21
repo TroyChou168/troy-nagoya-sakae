@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="名古屋榮站・矢場町百貨品牌樓層與地下街出口搜尋攻略" />
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <title>名古屋榮百貨品牌搜尋｜Sakae Shopping Guide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-topline">
+        <p class="eyebrow">NAGOYA · SAKAE / YABA-CHO</p>
+        <div class="hero-actions">
+          <button id="elderModeBtn" class="hero-action" type="button" aria-pressed="false">A+ 長輩大字</button>
+          <button id="shareSiteBtn" class="hero-action" type="button">分享網站</button>
+        </div>
+      </div>
+      <h1>名古屋榮百貨品牌搜尋</h1>
+      <p class="subtitle">輸入中文、英文或日文品牌名，直接查「哪一間百貨、幾樓、從地下街哪個出口走」。</p>
+
+      <form id="searchForm" class="search-box" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" enterkeyhint="search"
+          placeholder="例：MUJI／無印良品／Loewe／寶可夢／松本清" aria-label="搜尋品牌或店家" />
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="清除搜尋" hidden>×</button>
+      </form>
+
+      <div id="quickSearch" class="quick-search" aria-label="熱門搜尋">
+        <button data-q="MUJI">MUJI</button><button data-q="寶可夢">寶可夢</button>
+        <button data-q="LOEWE">LOEWE</button><button data-q="松本清">松本清</button>
+        <button data-q="LOFT">LOFT</button><button data-q="Onitsuka Tiger">鬼塚虎</button><button data-q="Cartier">Cartier</button><button data-q="鰻富士">鰻富士</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="howto" aria-label="網站使用方式">
+      <article><span class="howto-icon">🔎</span><div><b>1. 搜品牌</b><small>中文、英文、日文都可以</small></div></article>
+      <article><span class="howto-icon">🏬</span><div><b>2. 看樓層</b><small>直接顯示哪間百貨、幾樓</small></div></article>
+      <article><span class="howto-icon">🚇</span><div><b>3. 看出口</b><small>告訴你地下街出口與走法</small></div></article>
+    </section>
+
+    <section class="toolbar" aria-label="篩選器">
+      <div class="filter-group">
+        <div class="filter-title"><span>🏬</span><strong>百貨／商場</strong></div>
+        <div id="facilityFilters" class="filter-scroll"></div>
+      </div>
+      <div class="filter-group category-group">
+        <div class="filter-title"><span>🛍️</span><strong>店家分類</strong><small>資料已有分類，可直接篩選</small></div>
+        <div id="categoryFilters" class="category-grid"></div>
+      </div>
+      <div class="toolbar-row">
+        <span id="dataStatus" class="muted">載入資料中…</span>
+        <button id="showAllBtn" class="text-button" type="button">顯示全部店家</button>
+      </div>
+    </section>
+
+    <section id="searchSection" class="content-grid">
+      <div class="results-panel">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">SEARCH RESULT</p>
+            <h2 id="resultsTitle">搜尋品牌</h2>
+          </div>
+          <span id="resultCount" class="count-badge">0</span>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-illustration">🛍️</div>
+          <strong>先輸入品牌名稱。</strong>
+          <span>中、英、日文皆可；也可以點分類或地圖上的百貨直接找。</span>
+        </div>
+        <div id="results" class="results" aria-live="polite"></div>
+      </div>
+
+      <aside class="map-panel" id="mapPanel">
+        <div class="section-heading map-heading">
+          <div>
+            <p class="kicker">AREA MAP</p>
+            <h2>榮站百貨位置圖</h2>
+          </div>
+          <button id="openMapBtn" type="button" class="icon-button" aria-label="放大地圖">⛶</button>
+        </div>
+        <div class="map-tip">先認百貨在哪裡，再看搜尋結果的樓層與出口。</div>
+        <div class="map-wrap" id="mapWrap">
+          <img src="assets/sakae-map.png" alt="名古屋榮站至矢場町商圈百貨位置圖" />
+          <div id="mapPins" class="map-pins"></div>
+        </div>
+        <div id="mapLegend" class="map-legend" aria-label="地圖標記圖例"></div>
+        <div id="selectedFacility" class="facility-detail">
+          <p class="muted">點地圖上的標記或下方圖例，可查看百貨入口與地下街出口。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="facility-overview">
+      <div class="section-heading">
+        <div><p class="kicker">ACCESS CHEAT SHEET</p><h2>百貨快速定位｜看圖找出口</h2></div>
+      </div>
+      <p class="section-lead">每張卡片都會用商圈地圖截點顯示大概位置；點卡片可直接列出該館店家。</p>
+      <div id="facilityCards" class="facility-cards"></div>
+    </section>
+
+    <section class="mobile-home-tip">
+      <div class="mobile-home-icon">📱</div>
+      <div><strong>給長輩最快的用法：加到手機主畫面</strong><p>iPhone：Safari → 分享 →「加入主畫面」。Android：Chrome → 選單 →「加到主畫面」。之後就像 App，一點就開。</p></div>
+    </section>
+
+    <section class="notes">
+      <strong>資料說明</strong>
+      <p>品牌、樓層與營業狀況會改動。本站以各商場官方店鋪／樓層頁為主；搜尋結果會附官方來源連結。出發前仍建議點官方頁確認臨時休館、改裝或快閃櫃。</p>
+    </section>
+  </main>
+
+  <dialog id="mapDialog" class="map-dialog">
+    <div class="dialog-bar">
+      <strong>榮商圈位置圖</strong><button id="closeMapBtn" aria-label="關閉">×</button>
+    </div>
+    <div class="dialog-map-wrap">
+      <img src="assets/sakae-map.png" alt="名古屋榮商圈百貨地圖放大版" />
+      <div id="dialogMapPins" class="map-pins"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <span>Unofficial travel guide · 資料來源為各設施官方網站</span>
+    <span id="footerUpdated"></span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
