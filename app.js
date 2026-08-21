@@ -102,19 +102,17 @@ function visibleFacilities(){ return state.facilities.filter(f=>f.map_pin); }
 function mapIndexById(id){ return visibleFacilities().findIndex(f=>f.id===id)+1; }
 function mapIndexBadge(id){ const n=mapIndexById(id); return n>0 ? `${n} 號` : "未標"; }
 
-let mobileSearchScrollTimer;
-function isMobileView(){ return window.matchMedia("(max-width: 960px)").matches; }
-function scrollResultsOnMobile({behavior="smooth", blur=false}={}){
-  if(!isMobileView() || !els.resultsPanel) return;
-  if(blur && document.activeElement===els.searchInput) els.searchInput.blur();
-  requestAnimationFrame(()=>{
-    els.resultsPanel.scrollIntoView({behavior, block:"start"});
-  });
+function updateSearchMode(){
+  const active=Boolean(state.query.trim());
+  document.body.classList.toggle("search-active", active);
+  if(!active){
+    document.body.classList.remove("filter-open","map-open");
+    if(els.searchFilterBtn) els.searchFilterBtn.setAttribute("aria-expanded","false");
+  }
 }
-function scheduleMobileResultScroll(){
-  clearTimeout(mobileSearchScrollTimer);
-  if(!isMobileView() || state.query.trim().length<2) return;
-  mobileSearchScrollTimer=setTimeout(()=>scrollResultsOnMobile({behavior:"smooth"}),550);
+function closeSearchExtras(){
+  document.body.classList.remove("filter-open","map-open");
+  if(els.searchFilterBtn) els.searchFilterBtn.setAttribute("aria-expanded","false");
 }
 
 async function loadData(){
@@ -132,6 +130,7 @@ async function loadData(){
   state.query=sharedQuery || "";
   if(state.query){ els.searchInput.value=state.query; els.clearBtn.hidden=false; }
   cleanUrlState();
+  updateSearchMode();
 
   initFilters(); initCategoryFilters(); renderPins(); renderMapLegend(); renderFacilityCards();
   const dates=state.stores.map(s=>s.verified).filter(Boolean).sort();
@@ -209,7 +208,7 @@ function renderStoreCard(s){
     <div class="result-actions"><button type="button" data-map>🗺️ 看地圖</button><button type="button" data-share>🔗 分享這家</button>${source?`<a href="${escapeHtml(source)}" target="_blank" rel="noopener">官方來源 ↗</a>`:""}</div>`;
   const focus=()=>{showFacilityDetail(s.facility);highlightPin(s.facility);};
   card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;focus();});
-  card.querySelector("[data-map]")?.addEventListener("click",e=>{e.stopPropagation();focus();els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"});showToast(mapNo?`已定位到地圖 ${mapNo} 號`:`已定位到地圖`);});
+  card.querySelector("[data-map]")?.addEventListener("click",e=>{e.stopPropagation();focus();document.body.classList.add("map-open");requestAnimationFrame(()=>els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"}));showToast(mapNo?`已定位到地圖 ${mapNo} 號`:`已定位到地圖`);});
   card.querySelector("[data-share]")?.addEventListener("click",e=>{e.stopPropagation();shareUrl(`${displayName(s)}｜名古屋榮購物攻略`,storeShareUrl(s));});
   return card;
 }
@@ -268,40 +267,50 @@ function setElderMode(enabled){
   els.elderModeBtn.textContent=enabled?"A− 一般字體":"A+ 大字模式"; localStorage.setItem("elderMode",enabled?"1":"0");
 }
 function bind(){
-  Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsPanel:document.querySelector(".results-panel"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
+  Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsPanel:document.querySelector(".results-panel"),resultsTitle:$("#resultsTitle"),searchFilterBtn:$("#searchFilterBtn"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
   els.searchForm.addEventListener("submit",e=>{
     e.preventDefault();
-    clearTimeout(mobileSearchScrollTimer);
+    state.query=els.searchInput.value.trim();
+    resetSearchFilters();
+    closeSearchExtras();
+    updateSearchMode();
     renderResults();
-    scrollResultsOnMobile({behavior:"smooth", blur:true});
+    els.searchInput.blur();
   });
   els.searchInput.addEventListener("input",()=>{
-    // 每次開始新的文字搜尋，都先回到「全部百貨＋全部分類」。
-    // 若這一輪想縮小範圍，再另外點百貨／分類即可。
+    // 每次新的文字搜尋都從「全部百貨＋全部分類」開始。
     resetSearchFilters();
+    closeSearchExtras();
     state.query=els.searchInput.value.trim();
     els.clearBtn.hidden=!state.query;
     syncUrl();
+    updateSearchMode();
     renderResults();
-    scheduleMobileResultScroll();
   });
   els.searchInput.addEventListener("search",()=>{
-    clearTimeout(mobileSearchScrollTimer);
-    if(state.query.trim()) scrollResultsOnMobile({behavior:"smooth", blur:true});
+    state.query=els.searchInput.value.trim();
+    if(!state.query) resetSearchFilters();
+    closeSearchExtras();
+    updateSearchMode();
+    renderResults();
   });
   els.clearBtn.addEventListener("click",()=>{
-    els.searchInput.value=""; state.query=""; resetSearchFilters(); els.clearBtn.hidden=true; syncUrl(); renderResults(); els.searchInput.focus();
+    els.searchInput.value=""; state.query=""; resetSearchFilters(); els.clearBtn.hidden=true; syncUrl(); closeSearchExtras(); updateSearchMode(); renderResults(); els.searchInput.focus();
   });
   els.quickSearch.addEventListener("click",e=>{
     const b=e.target.closest("button[data-q]");if(!b)return;
     resetSearchFilters();
-    els.searchInput.value=b.dataset.q; state.query=b.dataset.q; els.clearBtn.hidden=false; syncUrl(); renderResults();
-    scrollResultsOnMobile({behavior:"smooth", blur:true});
+    closeSearchExtras();
+    els.searchInput.value=b.dataset.q; state.query=b.dataset.q; els.clearBtn.hidden=false; syncUrl(); updateSearchMode(); renderResults();
   });
   els.showAllBtn.addEventListener("click",()=>{
     resetSearchFilters();
-    state.query=""; els.searchInput.value=""; els.clearBtn.hidden=true; state.showAll=true; syncUrl(); renderResults();
-    scrollResultsOnMobile({behavior:"smooth", blur:true});
+    state.query=""; els.searchInput.value=""; els.clearBtn.hidden=true; state.showAll=true; syncUrl(); closeSearchExtras(); updateSearchMode(); renderResults();
+  });
+  els.searchFilterBtn?.addEventListener("click",()=>{
+    const open=!document.body.classList.contains("filter-open");
+    document.body.classList.toggle("filter-open",open);
+    els.searchFilterBtn.setAttribute("aria-expanded",String(open));
   });
   $("#openMapBtn").addEventListener("click",()=>els.mapDialog.showModal()); $("#closeMapBtn").addEventListener("click",()=>els.mapDialog.close());
   els.mapDialog.addEventListener("click",e=>{if(e.target===els.mapDialog)els.mapDialog.close();});

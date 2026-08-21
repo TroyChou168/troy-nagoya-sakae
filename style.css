@@ -264,3 +264,40 @@ body.elder-mode .facility-card p{font-size:15px}
   .mobile-home-tip{align-items:flex-start}
   footer{padding-bottom:24px;flex-direction:column}
 }
+
+/* 搜尋後的專注模式：手機直接看到結果，不讓推薦、篩選與地圖搶版面 */
+.result-heading-actions{display:flex;align-items:center;gap:8px}
+.search-filter-btn{display:none;border:1px solid var(--line);background:#fff;color:#475569;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
+
+@media(max-width:960px){
+  body.search-active .hero-inner{padding-top:9px;padding-bottom:9px}
+  body.search-active .hero-bar,
+  body.search-active .hero-info,
+  body.search-active .quick-search{display:none}
+  body.search-active .search-layout{display:block}
+  body.search-active .search-box{border-radius:15px;box-shadow:0 5px 18px rgba(0,0,0,.16)}
+  body.search-active .search-box input{padding-top:8px;padding-bottom:8px}
+
+  body.search-active .page-shell{padding-top:10px}
+  body.search-active .toolbar{display:none}
+  body.search-active.filter-open .toolbar{display:block}
+
+  body.search-active .content-grid{display:block}
+  body.search-active .results-panel{display:block;margin:0}
+  body.search-active .map-panel{display:none}
+  body.search-active.map-open .map-panel{display:block;margin-bottom:12px}
+
+  body.search-active .facility-overview,
+  body.search-active .mobile-home-tip{display:none}
+
+  body.search-active .search-filter-btn{display:inline-flex;align-items:center;justify-content:center}
+  body.search-active.filter-open .search-filter-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+}
+
+@media(max-width:680px){
+  body.search-active .hero-inner{padding-left:10px;padding-right:10px}
+  body.search-active .page-shell{padding-left:8px;padding-right:8px}
+  body.search-active .results-panel{padding:13px;border-radius:16px}
+  body.search-active .section-heading{margin-bottom:10px}
+  body.search-active .section-heading h2{font-size:20px}
+}
