@@ -289,5 +289,23 @@
       "x": 31.8,
       "y": 34.0
     }
+  },
+  {
+    "id": "rayard-hisaya",
+    "name_zh": "RAYARD 久屋大通公園",
+    "name_en": "RAYARD Hisaya-odori Park",
+    "name_ja": "RAYARD Hisaya-odori Park",
+    "type": "公園商業設施",
+    "station": "榮站／久屋大通站",
+    "route": "RAYARD 位在久屋大通公園地面，沿南北分為 ZONE1～4。地下鐵久屋大通站、榮站皆約步行1分鐘；ZONE4 位在中部電力 MIRAI TOWER 南側、較靠近榮站。搜尋結果會另外標示 ZONE 與店號。",
+    "exit": "榮站／久屋大通站步行約1分｜ZONE4靠榮站・MIRAI TOWER南側",
+    "address": "名古屋市中区丸の内3丁目・錦3丁目一帶（久屋大通公園）",
+    "official_url": "https://mitsui-shopping-park.com/urban/hisaya/",
+    "shop_url": "https://mitsui-shopping-park.com/urban/hisaya/floorguide.html",
+    "map_pin": {
+      "x": 59.2,
+      "y": 27.0
+    },
+    "note": "底圖同一帶主要標示地下的 Central Park；RAYARD 是其上方久屋大通公園的地面商業設施。本站地圖標記以 ZONE4（COACH 所在區）附近為代表位置。"
   }
 ]

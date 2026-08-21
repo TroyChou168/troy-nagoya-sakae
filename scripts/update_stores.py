@@ -43,12 +43,13 @@ FACILITY_URLS = {
     "chunichi-building": "https://chunichi-building.jp/shop/floor/1f/",
     "parco": "https://nagoya.parco.jp/floor/",
     "haera": "https://haera.parco.jp/floor/",
+    "rayard-hisaya": "https://mitsui-shopping-park.com/urban/hisaya/floorguide.html",
 }
 
 MIN_EXPECTED = {
     "central-park": 50, "sakaechika": 20, "mori-chikagai": 35, "oasis21": 20,
     "maruei-galleria": 15, "skyle-nova-melsa": 30, "lachic": 60,
-    "chunichi-building": 35, "parco": 50, "haera": 55,
+    "chunichi-building": 35, "parco": 180, "haera": 55, "rayard-hisaya": 30,
 }
 
 SKIP_TEXT = {
@@ -258,34 +259,96 @@ def scrape_haera():
         time.sleep(.04)
     return dedupe(out)
 
-def scrape_parco():
-    base=FACILITY_URLS["parco"]; soup=fetch(base); out=[]; floor_links=[]
+
+def scrape_rayard():
+    """RAYARD Hisaya-odori Park official floor guide.
+
+    The page is structured by ZONE headings and numbered tenant entries.
+    Preserve the ZONE + tenant number because it is more useful on site than
+    a generic mall floor alone.
+    """
+    url=FACILITY_URLS["rayard-hisaya"]; soup=fetch(url); out=[]; zone=""
+    zone_re=re.compile(r"^ZONE\s*([1-4])$",re.I)
+    # The official markup places a shop-number text immediately before a linked store name,
+    # then category and floor text. We parse the visible sequence conservatively.
+    for heading in soup.find_all(["h2","h3","h4"]):
+        t=clean(heading.get_text(" ",strip=True))
+        m=zone_re.match(t)
+        if m: zone=f"ZONE{m.group(1)}"
+        if not zone: continue
+    # A more robust pass: read each official shop link and inspect nearby text for number/floor.
     for a in soup.find_all("a",href=True):
-        label=clean(a.get_text(" ",strip=True)); href=urljoin(base,a["href"])
-        if re.search(r"B?\d+F",label,re.I) and "/floor/" in href: floor_links.append((label,href))
-    for label,href in dict.fromkeys(floor_links):
-        m=re.search(r"(B?\d+F)",label,re.I); floor=m.group(1).upper() if m else label[:20]
-        # Guess building from label/url where available.
-        building=""
-        for b in ["東館","西館","南館","midi"]:
-            if b.lower() in label.lower() or b.lower() in href.lower(): building=b; break
-        floor_label=(building+" "+floor).strip()
-        try: sp=fetch(href)
-        except Exception: continue
-        for a in sp.find_all("a",href=True):
-            h=urljoin(href,a["href"]); t=clean(a.get_text(" ",strip=True))
-            if not plausible_name(t): continue
-            if any(x in h for x in ["/shop/detail","/shop/?","/shop/"]) and t not in SKIP_TEXT:
-                # Prefer heading inside shop card.
-                hh=a.find(["h2","h3","h4","strong"])
-                if hh and plausible_name(clean(hh.get_text(" ",strip=True))): t=clean(hh.get_text(" ",strip=True))
-                out.append(mk("parco",floor_label,t,h))
+        name=clean(a.get_text(" ",strip=True))
+        if not plausible_name(name) or name in SKIP_TEXT: continue
+        href=urljoin(url,a["href"])
+        # Tenant links on this site point to store detail pages.
+        if not any(x in href for x in ["/shop/", "storeguide"]): continue
+        parent=a.parent
+        block=clean(parent.get_text(" ",strip=True)) if parent else name
+        # Search a few ancestors when the immediate parent is too small.
+        cur=parent
+        for _ in range(4):
+            if cur is None: break
+            txt=clean(cur.get_text(" ",strip=True))
+            if re.search(r"\b(?:1F|2F|1F・2F)\b",txt) and re.search(r"(?:ZONE\s*[1-4]|\b\d{1,2}[ab]?\b)",txt,re.I):
+                block=txt; break
+            cur=cur.parent
+        mz=re.search(r"ZONE\s*([1-4])",block,re.I)
+        z=f"ZONE{mz.group(1)}" if mz else ""
+        mno=re.search(r"(?:^|\s)(\d{1,2}[ab]?)(?:\s|$)",block,re.I)
+        mf=re.search(r"(1F・2F|1F|2F)",block,re.I)
+        floor=mf.group(1) if mf else ""
+        zone_label=(z + (f" · {mno.group(1)}" if mno else "")).strip(" ·")
+        if floor: out.append(mk("rayard-hisaya",floor,name,href,zone=zone_label))
+    return dedupe(out)
+
+def scrape_parco():
+    """Scrape every Nagoya PARCO building/floor explicitly.
+
+    PARCO's generic floor landing page does not reliably expose every tenant link,
+    so enumerate East/West/South/midi floor URLs directly. This is deliberately
+    conservative: only numbered shop rows that point to /shop/detail/ are kept.
+    """
+    out=[]
+    floors={
+        "東館":("type1",["b1f","1f","2f","3f","4f","5f","6f","7f","8f"]),
+        "西館":("type2",["b1f","1f","2f","3f","4f","5f","6f","7f","8f"]),
+        "南館":("type3",["b1f","1f","2f","3f","4f","5f","6f","7f","8f","9f","10f"]),
+        "midi":("type4",["1f","2f","3f"]),
+    }
+    # Category suffixes visible inside each numbered tenant link.
+    suffixes=[
+        "レディス・メンズ","メンズ・レディス","レディス","メンズ","キッズ",
+        "シューズ","バッグ","ジュエリー","アクセサリー","時計","メガネ・サングラス",
+        "化粧品","フレグランス・化粧品","雑貨","キャラクターグッズ","サービス",
+        "レストラン＆カフェ","カフェ","食品","映画館","ライブハウス",
+        "コンタクトレンズ","歯科","眼科","楽器","ペットショップ",
+    ]
+    for building,(ft,fs) in floors.items():
+        for f in fs:
+            url=f"https://nagoya.parco.jp/floor/detail/?f={f}&ft={ft}"
+            try: sp=fetch(url)
+            except Exception: continue
+            floor_label=f"{building} {f.upper()}"
+            for a in sp.find_all("a",href=True):
+                href=urljoin(url,a["href"])
+                if "/shop/detail/" not in href: continue
+                text=clean(a.get_text(" ",strip=True))
+                m=re.match(r"^\d+\s+(.+)$",text)
+                if not m: continue
+                body=m.group(1).strip(); cat=""
+                # Strip only a recognized trailing category; do not split brand names on spaces.
+                for suf in sorted(suffixes,key=len,reverse=True):
+                    if body.endswith(" "+suf):
+                        body=body[:-(len(suf)+1)].strip(); cat=suf; break
+                if plausible_name(body): out.append(mk("parco",floor_label,body,href,cat))
     return dedupe(out)
 
 SCRAPERS={
     "central-park":scrape_central_park,"sakaechika":scrape_sakaechika,"mori-chikagai":scrape_mori,
     "oasis21":scrape_oasis,"maruei-galleria":scrape_maruei,"skyle-nova-melsa":scrape_skyle,
     "lachic":scrape_lachic,"chunichi-building":scrape_chunichi,"parco":scrape_parco,"haera":scrape_haera,
+    "rayard-hisaya":scrape_rayard,
 }
 
 def preserve_curated(new_items, old_items):

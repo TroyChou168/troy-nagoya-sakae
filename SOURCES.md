@@ -1,6 +1,6 @@
-# 主要資料來源（2026-08-21 校對）
+# 主要資料來源（2026-08-21 全館重新校對）
 
-本專案以各設施官方網站為第一來源。`data/stores.json` 每筆資料也保留 `source_url`，搜尋結果可直接開啟官方頁複核。
+本專案以各設施官方網站為第一來源。`data/stores.json` 每筆資料保留 `source_url`，搜尋結果可直接回官方頁複核。
 
 ## 地下街／商場
 
@@ -14,18 +14,31 @@
 - HAERA: https://haera.parco.jp/floor/ ｜ https://haera.parco.jp/access/
 - LACHIC: https://www.lachic.jp/nagoya/shops/ ｜ https://www.lachic.jp/nagoya/access.html
 - 中日大樓: https://chunichi-building.jp/shop/ ｜ https://chunichi-building.jp/access/
-- 名古屋 PARCO: https://nagoya.parco.jp/floor/
+- 名古屋 PARCO: https://nagoya.parco.jp/floor/ ｜ https://nagoya.parco.jp/shop/?category_search=category
 - 名古屋 ZERO GATE: https://zerogate.parco.jp/nagoya/
+- RAYARD Hisaya-odori Park: https://mitsui-shopping-park.com/urban/hisaya/floorguide.html ｜ https://mitsui-shopping-park.com/urban/hisaya/
 
 ## 百貨／路面店
 
-- 名古屋榮三越: https://www.mitsukoshi.mistore.jp/nagoya/shops.html ｜ https://www.mitsukoshi.mistore.jp/nagoya/access.html
-- 松坂屋名古屋店: https://www.matsuzakaya.co.jp/nagoya/floor/ ｜ https://www.matsuzakaya.co.jp/nagoya/access.html
+- 名古屋榮三越店鋪搜尋: https://www.mitsukoshi.mistore.jp/nagoya/shop_search.html
+- 名古屋榮三越國際精品 BRAND LIST: https://www.mitsukoshi.mistore.jp/nagoya/shops/luxury/boutique.html
+- 名古屋榮三越化妝品／香水 BRAND LIST: https://www.mitsukoshi.mistore.jp/nagoya/shops/beauty/cosmetics.html
+- 名古屋榮三越婦人服 3F BRAND LIST: https://www.mitsukoshi.mistore.jp/nagoya/shops/women/fashion3f.html
+- 名古屋榮三越紳士服／紳士雜貨: https://www.mitsukoshi.mistore.jp/nagoya/shops/men/mens.html ｜ https://www.mitsukoshi.mistore.jp/nagoya/shops/men/goods.html
+- 名古屋榮三越鐘錶珠寶: https://www.mitsukoshi.mistore.jp/nagoya/shops/jewelry_watch/jewelry_watch.html
+- 名古屋榮三越童裝育兒: https://www.mitsukoshi.mistore.jp/nagoya/shops/baby_kids/baby_kids.html
+- 松坂屋名古屋店樓層: https://www.matsuzakaya.co.jp/nagoya/floor/
+- 松坂屋名古屋店 2026 品牌名單補充: https://www.matsuzakaya.co.jp/nagoya/clearance/
+- 松坂屋名古屋店餐廳／咖啡: https://www.matsuzakaya.co.jp/nagoya/restaurant/
 - Apple 名古屋榮: https://www.apple.com/jp/retail/nagoyasakae/
 - Don Quijote 榮本店: https://www.donki.com/store/shop_detail.php?shop_id=240
 
-## 更新策略
+## 2026-08-21 深度補完方式
 
-GitHub Actions 每週會執行 `scripts/update_stores.py`。對可穩定解析的官方店鋪頁，只有在抓到的店數超過安全門檻時才替換該館資料；若官方網站改版、封鎖或回傳內容不足，則保留 `stores.seed.json`，避免網站突然變成空資料。
+這一輪不是只補單一缺漏品牌，而是重新檢查所有已收錄設施。可穩定取得「店名＋樓層」的設施，直接依官方 floor/shop directory 重建；名古屋榮三越則把官方各部門 `BRAND LIST` 一併納入品牌搜尋，因此部分紀錄代表「該樓層部門有販售此品牌」，不一定是獨立專櫃，結果卡會以「取扱品牌／BRAND LIST」標示，避免誤導。
 
-三越與松坂屋的全館品牌資料目前仍有相當部分以官方動態介面／樓層圖提供，因此 seed 只保證「已收錄項目」經人工核對，不宣稱涵蓋全館所有櫃位。正式出發前應使用結果卡片的官方來源再確認。
+松坂屋正值 2026 年改裝期，官方樓層與品牌異動較大。本次以目前樓層頁、2026 品牌名單、餐廳頁與近期退店公告交叉補充；例如本館 1F Cartier 已於 2026-05-22 因改裝結束營業，因此沒有當作現行櫃位保留。
+
+## 自動更新策略
+
+GitHub Actions 每週執行 `scripts/update_stores.py`。PARCO 已改成逐館（東館／西館／南館／midi）、逐樓層抓官方頁，而不是只從總覽頁找連結；只有抓到的數量超過安全門檻時才替換該館資料。若官方改版、封鎖或回傳內容異常，則保留 `stores.seed.json`，避免整館資料被意外洗空。
