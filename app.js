@@ -73,10 +73,30 @@ async function shareUrl(title,url){
     await navigator.clipboard.writeText(url); showToast("網址已複製，可以貼給同行者");
   }catch(err){ if(err?.name!=="AbortError") showToast("無法自動複製，請直接複製網址列"); }
 }
+function baseUrl(){
+  return `${location.origin}${location.pathname}`;
+}
 function storeShareUrl(s){
-  const u=new URL(location.href); u.search="";
-  u.searchParams.set("q",displayName(s)); u.searchParams.set("mall",s.facility);
+  const u=new URL(baseUrl());
+  // 分享單一店家時只帶搜尋字，不帶百貨／分類，避免對方打開後被卡在篩選狀態。
+  // share=1 只在第一次開啟時使用；載入後會立即清掉網址參數。
+  u.searchParams.set("share","1");
+  u.searchParams.set("q",displayName(s));
   return u.toString();
+}
+function resetSearchFilters(){
+  state.activeFacility="all";
+  state.activeCategory="all";
+  state.showAll=false;
+  document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.id==="all"));
+  document.querySelectorAll(".category-chip").forEach(b=>b.classList.toggle("active",b.dataset.id==="all"));
+  document.querySelectorAll(".map-pin,.legend-item").forEach(b=>b.classList.remove("active"));
+  if(els.selectedFacility){
+    els.selectedFacility.innerHTML='<p class="muted">點地圖上的標記或下方圖例，可查看百貨入口與地下街出口。</p>';
+  }
+}
+function cleanUrlState(){
+  history.replaceState(null,"",baseUrl());
 }
 function visibleFacilities(){ return state.facilities.filter(f=>f.map_pin); }
 function mapIndexById(id){ return visibleFacilities().findIndex(f=>f.id===id)+1; }
@@ -87,11 +107,16 @@ async function loadData(){
   if(!facRes.ok || !storeRes.ok) throw new Error("資料檔載入失敗");
   state.facilities=await facRes.json(); state.stores=await storeRes.json();
 
+  // 一般開啟／重新整理永遠從「全部商場＋全部分類＋空白搜尋」開始。
+  // 只有「分享這家」產生的 share=1 連結會一次性帶入搜尋字；百貨與分類永遠不沿用。
   const params=new URLSearchParams(location.search);
-  const q=params.get("q"), mall=params.get("mall"), cat=params.get("cat");
-  if(mall && state.facilities.some(f=>f.id===mall)) state.activeFacility=mall;
-  if(cat && CATEGORY_GROUPS.some(g=>g.id===cat)) state.activeCategory=cat;
-  if(q){ state.query=q; els.searchInput.value=q; els.clearBtn.hidden=false; }
+  const sharedQuery=params.get("share")==="1" ? params.get("q") : "";
+  state.activeFacility="all";
+  state.activeCategory="all";
+  state.showAll=false;
+  state.query=sharedQuery || "";
+  if(state.query){ els.searchInput.value=state.query; els.clearBtn.hidden=false; }
+  cleanUrlState();
 
   initFilters(); initCategoryFilters(); renderPins(); renderMapLegend(); renderFacilityCards();
   const dates=state.stores.map(s=>s.verified).filter(Boolean).sort();
@@ -220,11 +245,8 @@ function renderFacilityCards(){
   }
 }
 function syncUrl(){
-  const u=new URL(location.href);
-  if(state.query)u.searchParams.set("q",state.query);else u.searchParams.delete("q");
-  if(state.activeFacility!=="all")u.searchParams.set("mall",state.activeFacility);else u.searchParams.delete("mall");
-  if(state.activeCategory!=="all")u.searchParams.set("cat",state.activeCategory);else u.searchParams.delete("cat");
-  history.replaceState(null,"",u);
+  // 不把搜尋、百貨、分類寫進網址。重新開啟或重新整理時就不會沿用上一次狀態。
+  cleanUrlState();
 }
 function setElderMode(enabled){
   document.body.classList.toggle("elder-mode",enabled); els.elderModeBtn.setAttribute("aria-pressed",String(enabled));
@@ -233,10 +255,27 @@ function setElderMode(enabled){
 function bind(){
   Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
   els.searchForm.addEventListener("submit",e=>e.preventDefault());
-  els.searchInput.addEventListener("input",()=>{state.query=els.searchInput.value.trim();state.showAll=false;els.clearBtn.hidden=!state.query;syncUrl();renderResults();});
-  els.clearBtn.addEventListener("click",()=>{els.searchInput.value="";state.query="";state.showAll=false;els.clearBtn.hidden=true;syncUrl();renderResults();els.searchInput.focus();});
-  els.quickSearch.addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;els.searchInput.value=b.dataset.q;state.query=b.dataset.q;state.showAll=false;els.clearBtn.hidden=false;syncUrl();renderResults();});
-  els.showAllBtn.addEventListener("click",()=>{state.query="";els.searchInput.value="";els.clearBtn.hidden=true;state.showAll=true;syncUrl();renderResults();});
+  els.searchInput.addEventListener("input",()=>{
+    // 每次開始新的文字搜尋，都先回到「全部百貨＋全部分類」。
+    // 若這一輪想縮小範圍，再另外點百貨／分類即可。
+    resetSearchFilters();
+    state.query=els.searchInput.value.trim();
+    els.clearBtn.hidden=!state.query;
+    syncUrl();
+    renderResults();
+  });
+  els.clearBtn.addEventListener("click",()=>{
+    els.searchInput.value=""; state.query=""; resetSearchFilters(); els.clearBtn.hidden=true; syncUrl(); renderResults(); els.searchInput.focus();
+  });
+  els.quickSearch.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-q]");if(!b)return;
+    resetSearchFilters();
+    els.searchInput.value=b.dataset.q; state.query=b.dataset.q; els.clearBtn.hidden=false; syncUrl(); renderResults();
+  });
+  els.showAllBtn.addEventListener("click",()=>{
+    resetSearchFilters();
+    state.query=""; els.searchInput.value=""; els.clearBtn.hidden=true; state.showAll=true; syncUrl(); renderResults();
+  });
   $("#openMapBtn").addEventListener("click",()=>els.mapDialog.showModal()); $("#closeMapBtn").addEventListener("click",()=>els.mapDialog.close());
   els.mapDialog.addEventListener("click",e=>{if(e.target===els.mapDialog)els.mapDialog.close();});
   els.elderModeBtn.addEventListener("click",()=>setElderMode(!document.body.classList.contains("elder-mode")));
