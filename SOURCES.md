@@ -57,29 +57,6 @@ LACHIC 改為直接以官方樓層頁作為完整名單基準，而非只保留�
 - 7F: https://www.lachic.jp/nagoya/shops/floor_07.html
 - 8F: https://www.lachic.jp/nagoya/shops/floor_08.html
 
-目前 LACHIC 收錄 124 筆，包含 THE NORTH FACE（5F）、MAMMUT、DENHAM、HARBS、Paul Smith、Cosme Kitchen、TENTIAL，以及 7F/8F 餐廳層完整名單。
+目前 LACHIC 收錄 127 筆，包含 THE NORTH FACE（5F）、MAMMUT、DENHAM、HARBS、Paul Smith、Cosme Kitchen、TENTIAL，以及 7F/8F 餐廳層完整名單。
 
 PARCO 另以官方各館各樓層頁解析；已核對 LOWRYS FARM 西館4F、SNIDEL 西館2F。
-
-
-## 2026-08-21 audit4：全館再稽核與網站實際資料修正
-
-本次發現先前 `stores.seed.json` 已擴充，但網站實際讀取的 `stores.json` 仍是較舊版本，因此使用者即使上傳新專案，頁面店數仍可能不變。本版已將兩檔同步為同一份 **1,573 筆**資料，並在 `app.js` 對 JSON 採 `cache: no-store`＋版本參數，`index.html` 的 CSS/JS 也加版本參數，避免 Messenger／行動瀏覽器長時間沿用舊快取。
-
-本輪重點重新核對：
-
-- 森之地下街：按北一、北二、中央一、南一～南四共 7 區官方現行名單重建，86 筆。
-- Oasis 21：補入クティエ與 2026-07-23 新開的 Morph Mosaic produced by ニッカホーム，31 筆。
-- Sunshine Sakae：按現行樓層重新整理 Yodobashi、Daikoku Drug、Sky-Boat、SKE48 劇場、LAVA、診所等，12 筆。
-- SKYLE／NOVA／MELSA：補 10F／11F／RF 服務與娛樂設施，現為 70 筆。
-- LACHIC：B1F～8F 逐樓官方名單，124 筆；THE NORTH FACE 5F、MAMMUT 5F 等已納入。
-- 中日大樓：依官方現行分類頁重建消費者可使用的店鋪／餐飲／服務，80 筆。
-- PARCO：逐館逐樓頁與官方 A-Z 索引再次交叉比對，補 Eyelash Salon Blanc、SPICE UP FITNESS、世界堂、Top of the Hill、RAKERU、BAQET、Marumo kitchen、MEGRÜS、鎌倉パスタ、岡本造花店等明確漏項，並保留 BAYCREW’S 店內可搜尋品牌；另收錄官方已公告 2026/9/4～9/12 開幕的新店，合計 308 筆。
-- RAYARD、HAERA、Maruei Galleria、ZERO GATE：與官方現行 floor/shop directory 交叉確認後維持既有基準。
-- 三越、松坂屋：保留大量官方品牌索引與改裝期人工校對資料，不讓自動爬蟲以較小結果覆蓋。
-
-完整館別筆數與稽核狀態見 `AUDIT_2026-08-21.md`。
-
-- BINO 榮：官方 FLOOR GUIDE 逐樓核對，20 筆（B2F～5F）。
-- Blossa：官方 Shop Guide＋Floor Guide 交叉核對，18 筆；North／South 以 zone 區分。
-- SKYLE／NOVA／MELSA：再補官方 10F 的 IMMERSIVE JOURNEY 名古屋、tmc.inc，合計 72 筆。

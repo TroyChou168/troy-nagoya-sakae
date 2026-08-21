@@ -1,27 +1,6 @@
 {
   "generated": "2026-08-21",
-  "strategy": "merge-with-curated-baseline-never-shrink",
-  "baseline_total": 1573,
-  "output_total": 1573,
-  "facility_counts": {
-    "apple-sakae": 1,
-    "central-park": 89,
-    "chunichi-building": 80,
-    "donki-sakae": 1,
-    "donki-sakae-3chome": 1,
-    "haera": 65,
-    "lachic": 124,
-    "maruei-galleria": 28,
-    "matsuzakaya": 186,
-    "mitsukoshi": 339,
-    "mori-chikagai": 86,
-    "oasis21": 31,
-    "parco": 288,
-    "rayard-hisaya": 37,
-    "sakaechika": 67,
-    "skyle-nova-melsa": 70,
-    "sunshine-sakae": 12,
-    "zero-gate": 8
-  },
-  "note": "stores.json and stores.seed.json synchronized; weekly updater merges and never shrinks baseline"
+  "mode": "bundled-curated-seed",
+  "count": 630,
+  "note": "Bundled data is ready for offline/static use. GitHub Actions attempts a weekly refresh from supported official facility directories and keeps the seed when a parser fails its safety threshold."
 }
