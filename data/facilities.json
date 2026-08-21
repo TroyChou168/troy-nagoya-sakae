@@ -307,5 +307,40 @@
       "y": 27.0
     },
     "note": "底圖同一帶主要標示地下的 Central Park；RAYARD 是其上方久屋大通公園的地面商業設施。本站地圖標記以 ZONE4（COACH 所在區）附近為代表位置。"
+  },
+  {
+    "id": "bino-sakae",
+    "name_zh": "BINO 榮",
+    "name_en": "BINO Sakae",
+    "name_ja": "BINO栄",
+    "type": "商場",
+    "station": "榮站",
+    "route": "從地下鐵榮站往錦通／大津通方向步行約1～3分鐘，地址為錦3-24-17。位於榮站核心商圈，地下街亦可步行前往。",
+    "exit": "榮站步行約1～3分（錦通×大津通附近）",
+    "address": "名古屋市中区錦3-24-17",
+    "official_url": "https://bino.parco.jp/sakae/",
+    "shop_url": "https://bino.parco.jp/sakae/",
+    "map_pin": {
+      "x": 39.2,
+      "y": 39.6
+    },
+    "note": "原商圈底圖未標示 BINO，本站以浮動標記補上。"
+  },
+  {
+    "id": "blossa",
+    "name_zh": "Blossa",
+    "name_en": "Blossa",
+    "name_ja": "ブロッサ",
+    "type": "商場",
+    "station": "久屋大通站／榮站",
+    "route": "久屋大通站步行約1分鐘、榮站步行約6分鐘，地下街直結。Blossa North 可由 3A／3B 出口到地面即到；Blossa South 可由 5A 出口到地面即到。",
+    "exit": "久屋大通站3A・3B（North）／5A（South）｜地下街直結",
+    "address": "名古屋市東区東桜1-1-10",
+    "official_url": "https://blossa.jp/",
+    "shop_url": "https://blossa.jp/shop/",
+    "map_pin": {
+      "x": 67.2,
+      "y": 13.1
+    }
   }
 ]

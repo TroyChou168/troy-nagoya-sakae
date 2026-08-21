@@ -1,3 +1,5 @@
+const DATA_VERSION = "20260821-final5";
+
 const CATEGORY_GROUPS = [
   { id: "all", label: "全部分類", icon: "✨", match: () => true },
   { id: "fashion", label: "精品／服飾", icon: "👜", match: c => /精品|服飾|古著/.test(c) },
@@ -73,64 +75,28 @@ async function shareUrl(title,url){
     await navigator.clipboard.writeText(url); showToast("網址已複製，可以貼給同行者");
   }catch(err){ if(err?.name!=="AbortError") showToast("無法自動複製，請直接複製網址列"); }
 }
-function baseUrl(){
-  return `${location.origin}${location.pathname}`;
-}
 function storeShareUrl(s){
-  const u=new URL(baseUrl());
-  // 分享單一店家時只帶搜尋字，不帶百貨／分類，避免對方打開後被卡在篩選狀態。
-  // share=1 只在第一次開啟時使用；載入後會立即清掉網址參數。
-  u.searchParams.set("share","1");
-  u.searchParams.set("q",displayName(s));
+  const u=new URL(location.href); u.search="";
+  u.searchParams.set("q",displayName(s)); u.searchParams.set("mall",s.facility);
   return u.toString();
-}
-function resetSearchFilters(){
-  state.activeFacility="all";
-  state.activeCategory="all";
-  state.showAll=false;
-  document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.id==="all"));
-  document.querySelectorAll(".category-chip").forEach(b=>b.classList.toggle("active",b.dataset.id==="all"));
-  document.querySelectorAll(".map-pin,.legend-item").forEach(b=>b.classList.remove("active"));
-  if(els.selectedFacility){
-    els.selectedFacility.innerHTML='<p class="muted">點地圖上的標記或下方圖例，可查看百貨入口與地下街出口。</p>';
-  }
-}
-function cleanUrlState(){
-  history.replaceState(null,"",baseUrl());
 }
 function visibleFacilities(){ return state.facilities.filter(f=>f.map_pin); }
 function mapIndexById(id){ return visibleFacilities().findIndex(f=>f.id===id)+1; }
 function mapIndexBadge(id){ const n=mapIndexById(id); return n>0 ? `${n} 號` : "未標"; }
 
-function updateSearchMode(){
-  const active=Boolean(state.query.trim());
-  document.body.classList.toggle("search-active", active);
-  if(!active){
-    document.body.classList.remove("filter-open","map-open");
-    if(els.searchFilterBtn) els.searchFilterBtn.setAttribute("aria-expanded","false");
-  }
-}
-function closeSearchExtras(){
-  document.body.classList.remove("filter-open","map-open");
-  if(els.searchFilterBtn) els.searchFilterBtn.setAttribute("aria-expanded","false");
-}
-
 async function loadData(){
-  const [facRes,storeRes] = await Promise.all([fetch("data/facilities.json"),fetch("data/stores.json")]);
+  const [facRes,storeRes] = await Promise.all([
+    fetch(`data/facilities.json?v=${DATA_VERSION}`, {cache:"no-store"}),
+    fetch(`data/stores.json?v=${DATA_VERSION}`, {cache:"no-store"})
+  ]);
   if(!facRes.ok || !storeRes.ok) throw new Error("資料檔載入失敗");
   state.facilities=await facRes.json(); state.stores=await storeRes.json();
 
-  // 一般開啟／重新整理永遠從「全部商場＋全部分類＋空白搜尋」開始。
-  // 只有「分享這家」產生的 share=1 連結會一次性帶入搜尋字；百貨與分類永遠不沿用。
   const params=new URLSearchParams(location.search);
-  const sharedQuery=params.get("share")==="1" ? params.get("q") : "";
-  state.activeFacility="all";
-  state.activeCategory="all";
-  state.showAll=false;
-  state.query=sharedQuery || "";
-  if(state.query){ els.searchInput.value=state.query; els.clearBtn.hidden=false; }
-  cleanUrlState();
-  updateSearchMode();
+  const q=params.get("q"), mall=params.get("mall"), cat=params.get("cat");
+  if(mall && state.facilities.some(f=>f.id===mall)) state.activeFacility=mall;
+  if(cat && CATEGORY_GROUPS.some(g=>g.id===cat)) state.activeCategory=cat;
+  if(q){ state.query=q; els.searchInput.value=q; els.clearBtn.hidden=false; }
 
   initFilters(); initCategoryFilters(); renderPins(); renderMapLegend(); renderFacilityCards();
   const dates=state.stores.map(s=>s.verified).filter(Boolean).sort();
@@ -183,29 +149,8 @@ function filteredStores(){
   if(state.query.trim()) return arr.map(s=>({s,score:scoreStore(s,state.query)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || displayName(a.s).localeCompare(displayName(b.s),"zh-Hant")).map(x=>x.s);
   return state.showAll ? [...arr].sort((a,b)=> (a.facility+a.floor+displayName(a)).localeCompare(b.facility+b.floor+displayName(b),"zh-Hant")) : [];
 }
-function updateMapForResults(results){
-  const matched = new Set((results || []).map(s => s.facility));
-  const searching = Boolean(state.query.trim());
-  document.querySelectorAll(".map-pin").forEach(pin => {
-    const hit = searching && matched.has(pin.dataset.id);
-    pin.classList.toggle("match", hit);
-    pin.classList.toggle("dim", searching && matched.size > 0 && !hit);
-    if(!searching) pin.classList.remove("match","dim");
-  });
-  document.querySelectorAll(".legend-item").forEach(item => {
-    const hit = searching && matched.has(item.dataset.id);
-    item.classList.toggle("match", hit);
-    item.classList.toggle("dim", searching && matched.size > 0 && !hit);
-    if(!searching) item.classList.remove("match","dim");
-  });
-  if(searching && matched.size === 1){
-    const id=[...matched][0];
-    showFacilityDetail(id);
-  }
-}
 function renderResults(){
   const results=filteredStores(); els.results.innerHTML="";
-  updateMapForResults(results);
   const hasIntent=state.query.trim() || state.showAll || state.activeFacility!=="all" || state.activeCategory!=="all";
   els.emptyState.classList.toggle("hidden",hasIntent && results.length>0);
   if(hasIntent && !results.length){els.emptyState.classList.remove("hidden");els.emptyState.innerHTML="<div class=\"empty-illustration\">🔍</div><strong>找不到符合店家。</strong><span>可改用英文／日文原名，或切回「全部分類」再找。</span>";}
@@ -229,14 +174,7 @@ function renderStoreCard(s){
     <div class="result-actions"><button type="button" data-map>🗺️ 看地圖</button><button type="button" data-share>🔗 分享這家</button>${source?`<a href="${escapeHtml(source)}" target="_blank" rel="noopener">官方來源 ↗</a>`:""}</div>`;
   const focus=()=>{showFacilityDetail(s.facility);highlightPin(s.facility);};
   card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;focus();});
-  card.querySelector("[data-map]")?.addEventListener("click",e=>{
-    e.stopPropagation();
-    focus();
-    if(window.matchMedia("(max-width: 960px)").matches){
-      requestAnimationFrame(()=>els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"}));
-    }
-    showToast(mapNo?`已標示地圖 ${mapNo} 號`:`已標示地圖`);
-  });
+  card.querySelector("[data-map]")?.addEventListener("click",e=>{e.stopPropagation();focus();els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"});showToast(mapNo?`已定位到地圖 ${mapNo} 號`:`已定位到地圖`);});
   card.querySelector("[data-share]")?.addEventListener("click",e=>{e.stopPropagation();shareUrl(`${displayName(s)}｜名古屋榮購物攻略`,storeShareUrl(s));});
   return card;
 }
@@ -287,59 +225,23 @@ function renderFacilityCards(){
   }
 }
 function syncUrl(){
-  // 不把搜尋、百貨、分類寫進網址。重新開啟或重新整理時就不會沿用上一次狀態。
-  cleanUrlState();
+  const u=new URL(location.href);
+  if(state.query)u.searchParams.set("q",state.query);else u.searchParams.delete("q");
+  if(state.activeFacility!=="all")u.searchParams.set("mall",state.activeFacility);else u.searchParams.delete("mall");
+  if(state.activeCategory!=="all")u.searchParams.set("cat",state.activeCategory);else u.searchParams.delete("cat");
+  history.replaceState(null,"",u);
 }
 function setElderMode(enabled){
   document.body.classList.toggle("elder-mode",enabled); els.elderModeBtn.setAttribute("aria-pressed",String(enabled));
   els.elderModeBtn.textContent=enabled?"A− 一般字體":"A+ 大字模式"; localStorage.setItem("elderMode",enabled?"1":"0");
 }
 function bind(){
-  Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsPanel:document.querySelector(".results-panel"),resultsTitle:$("#resultsTitle"),searchFilterBtn:$("#searchFilterBtn"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
-  els.searchForm.addEventListener("submit",e=>{
-    e.preventDefault();
-    state.query=els.searchInput.value.trim();
-    resetSearchFilters();
-    closeSearchExtras();
-    updateSearchMode();
-    renderResults();
-    els.searchInput.blur();
-  });
-  els.searchInput.addEventListener("input",()=>{
-    // 每次新的文字搜尋都從「全部百貨＋全部分類」開始。
-    resetSearchFilters();
-    closeSearchExtras();
-    state.query=els.searchInput.value.trim();
-    els.clearBtn.hidden=!state.query;
-    syncUrl();
-    updateSearchMode();
-    renderResults();
-  });
-  els.searchInput.addEventListener("search",()=>{
-    state.query=els.searchInput.value.trim();
-    if(!state.query) resetSearchFilters();
-    closeSearchExtras();
-    updateSearchMode();
-    renderResults();
-  });
-  els.clearBtn.addEventListener("click",()=>{
-    els.searchInput.value=""; state.query=""; resetSearchFilters(); els.clearBtn.hidden=true; syncUrl(); closeSearchExtras(); updateSearchMode(); renderResults(); els.searchInput.focus();
-  });
-  els.quickSearch.addEventListener("click",e=>{
-    const b=e.target.closest("button[data-q]");if(!b)return;
-    resetSearchFilters();
-    closeSearchExtras();
-    els.searchInput.value=b.dataset.q; state.query=b.dataset.q; els.clearBtn.hidden=false; syncUrl(); updateSearchMode(); renderResults();
-  });
-  els.showAllBtn.addEventListener("click",()=>{
-    resetSearchFilters();
-    state.query=""; els.searchInput.value=""; els.clearBtn.hidden=true; state.showAll=true; syncUrl(); closeSearchExtras(); updateSearchMode(); renderResults();
-  });
-  els.searchFilterBtn?.addEventListener("click",()=>{
-    const open=!document.body.classList.contains("filter-open");
-    document.body.classList.toggle("filter-open",open);
-    els.searchFilterBtn.setAttribute("aria-expanded",String(open));
-  });
+  Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
+  els.searchForm.addEventListener("submit",e=>e.preventDefault());
+  els.searchInput.addEventListener("input",()=>{state.query=els.searchInput.value.trim();state.showAll=false;els.clearBtn.hidden=!state.query;syncUrl();renderResults();});
+  els.clearBtn.addEventListener("click",()=>{els.searchInput.value="";state.query="";state.showAll=false;els.clearBtn.hidden=true;syncUrl();renderResults();els.searchInput.focus();});
+  els.quickSearch.addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;els.searchInput.value=b.dataset.q;state.query=b.dataset.q;state.showAll=false;els.clearBtn.hidden=false;syncUrl();renderResults();});
+  els.showAllBtn.addEventListener("click",()=>{state.query="";els.searchInput.value="";els.clearBtn.hidden=true;state.showAll=true;syncUrl();renderResults();});
   $("#openMapBtn").addEventListener("click",()=>els.mapDialog.showModal()); $("#closeMapBtn").addEventListener("click",()=>els.mapDialog.close());
   els.mapDialog.addEventListener("click",e=>{if(e.target===els.mapDialog)els.mapDialog.close();});
   els.elderModeBtn.addEventListener("click",()=>setElderMode(!document.body.classList.contains("elder-mode")));
