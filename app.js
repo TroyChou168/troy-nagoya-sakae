@@ -183,8 +183,29 @@ function filteredStores(){
   if(state.query.trim()) return arr.map(s=>({s,score:scoreStore(s,state.query)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || displayName(a.s).localeCompare(displayName(b.s),"zh-Hant")).map(x=>x.s);
   return state.showAll ? [...arr].sort((a,b)=> (a.facility+a.floor+displayName(a)).localeCompare(b.facility+b.floor+displayName(b),"zh-Hant")) : [];
 }
+function updateMapForResults(results){
+  const matched = new Set((results || []).map(s => s.facility));
+  const searching = Boolean(state.query.trim());
+  document.querySelectorAll(".map-pin").forEach(pin => {
+    const hit = searching && matched.has(pin.dataset.id);
+    pin.classList.toggle("match", hit);
+    pin.classList.toggle("dim", searching && matched.size > 0 && !hit);
+    if(!searching) pin.classList.remove("match","dim");
+  });
+  document.querySelectorAll(".legend-item").forEach(item => {
+    const hit = searching && matched.has(item.dataset.id);
+    item.classList.toggle("match", hit);
+    item.classList.toggle("dim", searching && matched.size > 0 && !hit);
+    if(!searching) item.classList.remove("match","dim");
+  });
+  if(searching && matched.size === 1){
+    const id=[...matched][0];
+    showFacilityDetail(id);
+  }
+}
 function renderResults(){
   const results=filteredStores(); els.results.innerHTML="";
+  updateMapForResults(results);
   const hasIntent=state.query.trim() || state.showAll || state.activeFacility!=="all" || state.activeCategory!=="all";
   els.emptyState.classList.toggle("hidden",hasIntent && results.length>0);
   if(hasIntent && !results.length){els.emptyState.classList.remove("hidden");els.emptyState.innerHTML="<div class=\"empty-illustration\">🔍</div><strong>找不到符合店家。</strong><span>可改用英文／日文原名，或切回「全部分類」再找。</span>";}
@@ -208,7 +229,14 @@ function renderStoreCard(s){
     <div class="result-actions"><button type="button" data-map>🗺️ 看地圖</button><button type="button" data-share>🔗 分享這家</button>${source?`<a href="${escapeHtml(source)}" target="_blank" rel="noopener">官方來源 ↗</a>`:""}</div>`;
   const focus=()=>{showFacilityDetail(s.facility);highlightPin(s.facility);};
   card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;focus();});
-  card.querySelector("[data-map]")?.addEventListener("click",e=>{e.stopPropagation();focus();document.body.classList.add("map-open");requestAnimationFrame(()=>els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"}));showToast(mapNo?`已定位到地圖 ${mapNo} 號`:`已定位到地圖`);});
+  card.querySelector("[data-map]")?.addEventListener("click",e=>{
+    e.stopPropagation();
+    focus();
+    if(window.matchMedia("(max-width: 960px)").matches){
+      requestAnimationFrame(()=>els.mapPanel.scrollIntoView({behavior:"smooth",block:"start"}));
+    }
+    showToast(mapNo?`已標示地圖 ${mapNo} 號`:`已標示地圖`);
+  });
   card.querySelector("[data-share]")?.addEventListener("click",e=>{e.stopPropagation();shareUrl(`${displayName(s)}｜名古屋榮購物攻略`,storeShareUrl(s));});
   return card;
 }
