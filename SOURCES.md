@@ -42,3 +42,21 @@
 ## 自動更新策略
 
 GitHub Actions 每週執行 `scripts/update_stores.py`。PARCO 已改成逐館（東館／西館／南館／midi）、逐樓層抓官方頁，而不是只從總覽頁找連結；只有抓到的數量超過安全門檻時才替換該館資料。若官方改版、封鎖或回傳內容異常，則保留 `stores.seed.json`，避免整館資料被意外洗空。
+
+## 2026-08-21 LACHIC 全館逐樓核對
+
+LACHIC 改為直接以官方樓層頁作為完整名單基準，而非只保留主要品牌：
+
+- B1F: https://www.lachic.jp/nagoya/shops/floor_b1.html
+- 1F: https://www.lachic.jp/nagoya/shops/floor_01.html
+- 2F: https://www.lachic.jp/nagoya/shops/floor_02.html
+- 3F: https://www.lachic.jp/nagoya/shops/floor_03.html
+- 4F: https://www.lachic.jp/nagoya/shops/floor_04.html
+- 5F: https://www.lachic.jp/nagoya/shops/floor_05.html
+- 6F: https://www.lachic.jp/nagoya/shops/floor_06.html
+- 7F: https://www.lachic.jp/nagoya/shops/floor_07.html
+- 8F: https://www.lachic.jp/nagoya/shops/floor_08.html
+
+目前 LACHIC 收錄 127 筆，包含 THE NORTH FACE（5F）、MAMMUT、DENHAM、HARBS、Paul Smith、Cosme Kitchen、TENTIAL，以及 7F/8F 餐廳層完整名單。
+
+PARCO 另以官方各館各樓層頁解析；已核對 LOWRYS FARM 西館4F、SNIDEL 西館2F。

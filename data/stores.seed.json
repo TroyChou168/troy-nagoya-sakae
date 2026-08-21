@@ -10329,886 +10329,6 @@
     "id": "mitsukoshi-shop-10"
   },
   {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "BLACK COMME des GARÇONS",
-    "name_en": "BLACK COMME des GARÇONS",
-    "name_zh": "BLACK COMME des GARÇONS",
-    "aliases": [
-      "Black Comme des Garcons",
-      "BLACK CDG"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-black-comme-des-gar-ons"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Burberry",
-    "name_en": "Burberry",
-    "name_zh": "Burberry",
-    "aliases": [
-      "BURBERRY",
-      "博柏利"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-burberry"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Café Ladurée",
-    "name_en": "Café Ladurée",
-    "name_zh": "Café Ladurée",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-caf-ladur-e"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Chrome Hearts",
-    "name_en": "Chrome Hearts",
-    "name_zh": "Chrome Hearts",
-    "aliases": [
-      "Chrome Hearts",
-      "克羅心",
-      "克罗心"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-chrome-hearts"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Comme des Garçons",
-    "name_en": "Comme des Garçons",
-    "name_zh": "Comme des Garçons",
-    "aliases": [
-      "Comme des Garcons",
-      "CDG",
-      "川久保玲"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-comme-des-gar-ons"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Dolce & Gabbana",
-    "name_en": "Dolce & Gabbana",
-    "name_zh": "Dolce & Gabbana",
-    "aliases": [
-      "Dolce and Gabbana",
-      "D&G",
-      "杜嘉班納",
-      "杜嘉班纳"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-dolce-gabbana"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Il Bisonte",
-    "name_en": "Il Bisonte",
-    "name_zh": "Il Bisonte",
-    "aliases": [
-      "IL BISONTE",
-      "義大利野牛"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-il-bisonte"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "John Masters Organics",
-    "name_en": "John Masters Organics",
-    "name_zh": "John Masters Organics",
-    "aliases": [
-      "john masters organics",
-      "JMO"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-john-masters-organics"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "MM6 Maison Margiela",
-    "name_en": "MM6 Maison Margiela",
-    "name_zh": "MM6 Maison Margiela",
-    "aliases": [
-      "MM6",
-      "Maison Margiela"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-mm6-maison-margiela"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Maison Margiela Fragrances",
-    "name_en": "Maison Margiela Fragrances",
-    "name_zh": "Maison Margiela Fragrances",
-    "aliases": [
-      "Maison Margiela",
-      "Margiela",
-      "馬吉拉",
-      "马吉拉"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-maison-margiela-fragrances"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Marni",
-    "name_en": "Marni",
-    "name_zh": "Marni",
-    "aliases": [
-      "MARNI",
-      "瑪尼"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-marni"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "Ron Herman",
-    "name_en": "Ron Herman",
-    "name_zh": "Ron Herman",
-    "aliases": [
-      "RON HERMAN"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-ron-herman"
-  },
-  {
-    "facility": "lachic",
-    "floor": "1F",
-    "zone": "",
-    "name_ja": "kolor",
-    "name_en": "kolor",
-    "name_zh": "kolor",
-    "aliases": [
-      "KOLOR"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-kolor"
-  },
-  {
-    "facility": "lachic",
-    "floor": "2F",
-    "zone": "",
-    "name_ja": "BEAMS",
-    "name_en": "BEAMS",
-    "name_zh": "BEAMS",
-    "aliases": [
-      "Beams",
-      "必姆斯"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-beams"
-  },
-  {
-    "facility": "lachic",
-    "floor": "2F",
-    "zone": "",
-    "name_ja": "Deuxième Classe",
-    "name_en": "Deuxième Classe",
-    "name_zh": "Deuxième Classe",
-    "aliases": [
-      "Deuxieme Classe"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-deuxi-me-classe"
-  },
-  {
-    "facility": "lachic",
-    "floor": "2F",
-    "zone": "",
-    "name_ja": "UNITED ARROWS",
-    "name_en": "UNITED ARROWS",
-    "name_zh": "UNITED ARROWS",
-    "aliases": [
-      "United Arrows",
-      "UA"
-    ],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-united-arrows"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "アトリエ スピック＆スパン",
-    "name_en": "",
-    "name_zh": "アトリエ スピック＆スパン",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "アルアバイル",
-    "name_en": "",
-    "name_zh": "アルアバイル",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-2"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "シップス",
-    "name_en": "",
-    "name_zh": "シップス",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-3"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "ティアラ",
-    "name_en": "",
-    "name_zh": "ティアラ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-4"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "トゥモローランド",
-    "name_en": "",
-    "name_zh": "トゥモローランド",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-5"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "ドレステリア",
-    "name_en": "",
-    "name_zh": "ドレステリア",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-6"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "バンヤードストーム",
-    "name_en": "",
-    "name_zh": "バンヤードストーム",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-7"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "プラージュ",
-    "name_en": "",
-    "name_zh": "プラージュ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-8"
-  },
-  {
-    "facility": "lachic",
-    "floor": "3F",
-    "zone": "",
-    "name_ja": "ロクシタン",
-    "name_en": "",
-    "name_zh": "ロクシタン",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-9"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "アネモネ",
-    "name_en": "",
-    "name_zh": "アネモネ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-10"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "アンフィ",
-    "name_en": "",
-    "name_zh": "アンフィ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-11"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "アー・ペー・セー",
-    "name_en": "",
-    "name_zh": "アー・ペー・セー",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-12"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "イー・エム",
-    "name_en": "",
-    "name_zh": "イー・エム",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-13"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "オーバーライド",
-    "name_en": "",
-    "name_zh": "オーバーライド",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-14"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "カンペール",
-    "name_en": "",
-    "name_zh": "カンペール",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-15"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "クレドラン",
-    "name_en": "",
-    "name_zh": "クレドラン",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-16"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "コレット ギフト",
-    "name_en": "",
-    "name_zh": "コレット ギフト",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-17"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "ジュエッテ",
-    "name_en": "",
-    "name_zh": "ジュエッテ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-18"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "スポーツクエスト",
-    "name_en": "",
-    "name_zh": "スポーツクエスト",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-19"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "タビオ",
-    "name_en": "",
-    "name_zh": "タビオ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-20"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "ナノ・ユニバース",
-    "name_en": "",
-    "name_zh": "ナノ・ユニバース",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-21"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "ビショップ",
-    "name_en": "",
-    "name_zh": "ビショップ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-22"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "ピー・オー・ティー・アール",
-    "name_en": "",
-    "name_zh": "ピー・オー・ティー・アール",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-23"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "フリースピリッツ",
-    "name_en": "",
-    "name_zh": "フリースピリッツ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-24"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "プチバトー",
-    "name_en": "",
-    "name_zh": "プチバトー",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-25"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "マリメッコ",
-    "name_en": "",
-    "name_zh": "マリメッコ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-26"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "マークスアンドウェブ",
-    "name_en": "",
-    "name_zh": "マークスアンドウェブ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-27"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "ヤヌーク",
-    "name_en": "",
-    "name_zh": "ヤヌーク",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-28"
-  },
-  {
-    "facility": "lachic",
-    "floor": "4F",
-    "zone": "",
-    "name_ja": "ユナイテッドアローズ グリーンレーベル リラクシング",
-    "name_en": "",
-    "name_zh": "ユナイテッドアローズ グリーンレーベル リラクシング",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-29"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "アンドワンダー",
-    "name_en": "",
-    "name_zh": "アンドワンダー",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-30"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "カンタベリー",
-    "name_en": "",
-    "name_zh": "カンタベリー",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-31"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "キーン ガラージ",
-    "name_en": "",
-    "name_zh": "キーン ガラージ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-32"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "クラシコ",
-    "name_en": "",
-    "name_zh": "クラシコ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-33"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "ザ・ノース・フェイス",
-    "name_en": "",
-    "name_zh": "ザ・ノース・フェイス",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-34"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "ジャーナルスタンダードファニチャー",
-    "name_en": "",
-    "name_zh": "ジャーナルスタンダードファニチャー",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-35"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "ソラ",
-    "name_en": "",
-    "name_zh": "ソラ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-36"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "ニュートラルワークス.",
-    "name_en": "",
-    "name_zh": "ニュートラルワークス.",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-37"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "ブリーフィング",
-    "name_en": "",
-    "name_zh": "ブリーフィング",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-38"
-  },
-  {
-    "facility": "lachic",
-    "floor": "5F",
-    "zone": "",
-    "name_ja": "ヘリーハンセン",
-    "name_en": "",
-    "name_zh": "ヘリーハンセン",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-39"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "アコメヤ トウキョウ",
-    "name_en": "",
-    "name_zh": "アコメヤ トウキョウ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-40"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "アフタヌーンティー・ティールーム",
-    "name_en": "",
-    "name_zh": "アフタヌーンティー・ティールーム",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-41"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "アフタヌーンティー・リビング",
-    "name_en": "",
-    "name_zh": "アフタヌーンティー・リビング",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-42"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "ウィズグリーン",
-    "name_en": "",
-    "name_zh": "ウィズグリーン",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-43"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "エンハーブ",
-    "name_en": "",
-    "name_zh": "エンハーブ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-44"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "スープ ストック トーキョー",
-    "name_en": "",
-    "name_zh": "スープ ストック トーキョー",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-45"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "ナチュラル 美容ドリンク専門店 エルビタ",
-    "name_en": "",
-    "name_zh": "ナチュラル 美容ドリンク専門店 エルビタ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-46"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "バースデイ・バー＆キッチン",
-    "name_en": "",
-    "name_zh": "バースデイ・バー＆キッチン",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-47"
-  },
-  {
-    "facility": "lachic",
-    "floor": "B1F",
-    "zone": "",
-    "name_ja": "ピエーノ",
-    "name_en": "",
-    "name_zh": "ピエーノ",
-    "aliases": [],
-    "category": "",
-    "source_url": "https://www.lachic.jp/floor/",
-    "verified": "2026-08-21",
-    "id": "lachic-shop-48"
-  },
-  {
     "facility": "chunichi-building",
     "floor": "1F",
     "zone": "",
@@ -18721,5 +17841,1881 @@
     "source_url": "https://mitsui-shopping-park.com/urban/hisaya/floorguide.html",
     "verified": "2026-08-21",
     "id": "rayard-hisaya-pilatesk"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "アフタヌーンティー・ティールーム",
+    "name_en": "Afternoon Tea TEAROOM",
+    "name_zh": "アフタヌーンティー・ティールーム",
+    "aliases": [
+      "Afternoon Tea Tearoom"
+    ],
+    "category": "餐飲／咖啡",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-afternoon-tea-tearoom"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "アフタヌーンティー・リビング",
+    "name_en": "Afternoon Tea LIVING",
+    "name_zh": "アフタヌーンティー・リビング",
+    "aliases": [
+      "Afternoon Tea Living"
+    ],
+    "category": "生活雜貨",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-afternoon-tea-living"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "ピエーノ",
+    "name_en": "PIENO",
+    "name_zh": "ピエーノ",
+    "aliases": [],
+    "category": "餐飲／義式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-pieno"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "エンハーブ",
+    "name_en": "enherb",
+    "name_zh": "エンハーブ",
+    "aliases": [
+      "Enherb"
+    ],
+    "category": "食品／茶",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-enherb"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "ナチュラル 美容ドリンク専門店 エルビタ",
+    "name_en": "ELVITA",
+    "name_zh": "ナチュラル 美容ドリンク専門店 エルビタ",
+    "aliases": [
+      "エルビタ",
+      "Elvita"
+    ],
+    "category": "餐飲／飲料",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-elvita"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "バースデイ・バー＆キッチン",
+    "name_en": "BIRTHDAY BAR & KITCHEN",
+    "name_zh": "バースデイ・バー＆キッチン",
+    "aliases": [
+      "Birthday Bar & Kitchen"
+    ],
+    "category": "生活雜貨",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-birthday-bar-kitchen"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "スープ ストック トーキョー",
+    "name_en": "Soup Stock Tokyo",
+    "name_zh": "スープ ストック トーキョー",
+    "aliases": [],
+    "category": "餐飲",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-soup-stock-tokyo"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "ウィズグリーン",
+    "name_en": "WithGreen",
+    "name_zh": "ウィズグリーン",
+    "aliases": [
+      "With Green"
+    ],
+    "category": "餐飲／沙拉",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-withgreen"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "アコメヤ トウキョウ",
+    "name_en": "AKOMEYA TOKYO",
+    "name_zh": "アコメヤ トウキョウ",
+    "aliases": [
+      "Akomeya Tokyo"
+    ],
+    "category": "食品／生活雜貨",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-akomeya-tokyo"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "キタノエース",
+    "name_en": "KITANO ACE",
+    "name_zh": "KITANO ACE",
+    "aliases": [
+      "Kitano Ace"
+    ],
+    "category": "食品",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-kitano-ace"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "ヴィラージュ 成城石井",
+    "name_en": "Village Seijo Ishii",
+    "name_zh": "Village Seijo Ishii",
+    "aliases": [
+      "成城石井",
+      "Seijo Ishii"
+    ],
+    "category": "食品／超市",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-village-seijo-ishii"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "リンツ ショコラ ブティック＆カフェ",
+    "name_en": "Lindt Chocolate Boutique & Cafe",
+    "name_zh": "Lindt Chocolate Boutique & Cafe",
+    "aliases": [
+      "Lindt",
+      "リンツ"
+    ],
+    "category": "餐飲／甜點",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-lindt-chocolate-boutique-cafe"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "祇園茶寮×タニタカフェ®",
+    "name_en": "Gion Saryo × Tanita Cafe",
+    "name_zh": "Gion Saryo × Tanita Cafe",
+    "aliases": [
+      "Tanita Cafe",
+      "タニタカフェ",
+      "祇園茶寮"
+    ],
+    "category": "餐飲／咖啡",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-gion-saryo-tanita-cafe"
+  },
+  {
+    "facility": "lachic",
+    "floor": "B1F",
+    "zone": "",
+    "name_ja": "スターバックス コーヒー",
+    "name_en": "Starbucks Coffee",
+    "name_zh": "Starbucks Coffee",
+    "aliases": [
+      "Starbucks",
+      "星巴克"
+    ],
+    "category": "餐飲／咖啡",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_b1.html",
+    "verified": "2026-08-21",
+    "id": "lachic-starbucks-coffee"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Dolce & Gabbana",
+    "name_en": "Dolce & Gabbana",
+    "name_zh": "Dolce & Gabbana",
+    "aliases": [
+      "Dolce and Gabbana",
+      "D&G",
+      "杜嘉班納",
+      "杜嘉班纳"
+    ],
+    "category": "精品／服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-dolce-gabbana"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Burberry",
+    "name_en": "Burberry",
+    "name_zh": "Burberry",
+    "aliases": [
+      "BURBERRY",
+      "博柏利"
+    ],
+    "category": "精品／服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-burberry"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Comme des Garçons",
+    "name_en": "Comme des Garçons",
+    "name_zh": "Comme des Garçons",
+    "aliases": [
+      "Comme des Garcons",
+      "CDG",
+      "川久保玲"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-comme-des-gar-ons"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "kolor",
+    "name_en": "kolor",
+    "name_zh": "kolor",
+    "aliases": [
+      "KOLOR"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-kolor"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Marni",
+    "name_en": "Marni",
+    "name_zh": "Marni",
+    "aliases": [
+      "MARNI",
+      "瑪尼"
+    ],
+    "category": "精品／服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-marni"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Café Ladurée",
+    "name_en": "Café Ladurée",
+    "name_zh": "Café Ladurée",
+    "aliases": [
+      "Cafe Laduree",
+      "Laduree",
+      "ラデュレ"
+    ],
+    "category": "餐飲／咖啡",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-caf-ladur-e"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Maison Margiela Fragrances",
+    "name_en": "Maison Margiela Fragrances",
+    "name_zh": "Maison Margiela Fragrances",
+    "aliases": [
+      "Maison Margiela",
+      "Margiela",
+      "馬吉拉",
+      "马吉拉",
+      "Replica Fragrances"
+    ],
+    "category": "美妝／香氛",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-maison-margiela-fragrances"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Ron Herman",
+    "name_en": "Ron Herman",
+    "name_zh": "Ron Herman",
+    "aliases": [
+      "RON HERMAN"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-ron-herman"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Il Bisonte",
+    "name_en": "Il Bisonte",
+    "name_zh": "Il Bisonte",
+    "aliases": [
+      "IL BISONTE",
+      "義大利野牛"
+    ],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-il-bisonte"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "Chrome Hearts",
+    "name_en": "Chrome Hearts",
+    "name_zh": "Chrome Hearts",
+    "aliases": [
+      "Chrome Hearts",
+      "克羅心",
+      "克罗心"
+    ],
+    "category": "珠寶／飾品",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-chrome-hearts"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "MM6 Maison Margiela",
+    "name_en": "MM6 Maison Margiela",
+    "name_zh": "MM6 Maison Margiela",
+    "aliases": [
+      "MM6",
+      "Maison Margiela"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-mm6-maison-margiela"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "BLACK COMME des GARÇONS",
+    "name_en": "BLACK COMME des GARÇONS",
+    "name_zh": "BLACK COMME des GARÇONS",
+    "aliases": [
+      "Black Comme des Garcons",
+      "BLACK CDG"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-black-comme-des-gar-ons"
+  },
+  {
+    "facility": "lachic",
+    "floor": "1F",
+    "zone": "",
+    "name_ja": "John Masters Organics",
+    "name_en": "John Masters Organics",
+    "name_zh": "John Masters Organics",
+    "aliases": [
+      "john masters organics",
+      "JMO"
+    ],
+    "category": "美妝／護理",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_01.html",
+    "verified": "2026-08-21",
+    "id": "lachic-john-masters-organics"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "ハーブス",
+    "name_en": "HARBS",
+    "name_zh": "HARBS",
+    "aliases": [
+      "Harbs"
+    ],
+    "category": "餐飲／咖啡",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-harbs"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "エディション",
+    "name_en": "Edition",
+    "name_zh": "Edition",
+    "aliases": [
+      "TOMORROWLAND Edition"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-edition"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "BEAMS",
+    "name_en": "BEAMS",
+    "name_zh": "BEAMS",
+    "aliases": [
+      "Beams",
+      "必姆斯"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-beams"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "Deuxième Classe",
+    "name_en": "Deuxième Classe",
+    "name_zh": "Deuxième Classe",
+    "aliases": [
+      "Deuxieme Classe"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-deuxi-me-classe"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "UNITED ARROWS",
+    "name_en": "UNITED ARROWS",
+    "name_zh": "UNITED ARROWS",
+    "aliases": [
+      "United Arrows",
+      "UA"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-united-arrows"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "ロク",
+    "name_en": "6 (ROKU)",
+    "name_zh": "6 (ROKU)",
+    "aliases": [
+      "ROKU",
+      "6 ROKU"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-6-roku"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "カレンソロジー",
+    "name_en": "Curensology",
+    "name_zh": "Curensology",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-curensology"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "クラネ",
+    "name_en": "CLANE",
+    "name_zh": "CLANE",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-clane"
+  },
+  {
+    "facility": "lachic",
+    "floor": "2F",
+    "zone": "",
+    "name_ja": "ポール・スミス",
+    "name_en": "Paul Smith",
+    "name_zh": "Paul Smith",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_02.html",
+    "verified": "2026-08-21",
+    "id": "lachic-paul-smith"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "ティアラ",
+    "name_en": "TIARA",
+    "name_zh": "ティアラ",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tiara"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "バンヤードストーム",
+    "name_en": "BARNYARDSTORM",
+    "name_zh": "バンヤードストーム",
+    "aliases": [
+      "Barnyard Storm"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-barnyardstorm"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "ドレステリア",
+    "name_en": "DRESSTERIOR",
+    "name_zh": "ドレステリア",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-dressterior"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "アルアバイル",
+    "name_en": "allureville",
+    "name_zh": "アルアバイル",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-allureville"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "シップス",
+    "name_en": "SHIPS",
+    "name_zh": "シップス",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-ships"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "プラージュ",
+    "name_en": "Plage",
+    "name_zh": "プラージュ",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-plage"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "アトリエ スピック＆スパン",
+    "name_en": "ATELIER Spick & Span",
+    "name_zh": "アトリエ スピック＆スパン",
+    "aliases": [
+      "Spick & Span",
+      "FRAMeWORK",
+      "NOBLE",
+      "Lilas"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-atelier-spick-span"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "トゥモローランド",
+    "name_en": "TOMORROWLAND",
+    "name_zh": "トゥモローランド",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tomorrowland"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "ロクシタン",
+    "name_en": "L’OCCITANE",
+    "name_zh": "ロクシタン",
+    "aliases": [
+      "LOCCITANE"
+    ],
+    "category": "美妝／護理",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-l-occitane"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "コスメキッチン",
+    "name_en": "Cosme Kitchen",
+    "name_zh": "Cosme Kitchen",
+    "aliases": [],
+    "category": "美妝／護理",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-cosme-kitchen"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "プルミエ アロンディスモン",
+    "name_en": "1er Arrondissement",
+    "name_zh": "1er Arrondissement",
+    "aliases": [
+      "Premier Arrondissement"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-1er-arrondissement"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "フレイ アイディー",
+    "name_en": "FRAY I.D",
+    "name_zh": "FRAY I.D",
+    "aliases": [
+      "FRAY ID"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-fray-i-d"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "ミースロエ",
+    "name_en": "MIESROHE",
+    "name_zh": "MIESROHE",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-miesrohe"
+  },
+  {
+    "facility": "lachic",
+    "floor": "3F",
+    "zone": "",
+    "name_ja": "エテ",
+    "name_en": "ete",
+    "name_zh": "ete",
+    "aliases": [],
+    "category": "珠寶／飾品",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_03.html",
+    "verified": "2026-08-21",
+    "id": "lachic-ete"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "アンフィ",
+    "name_en": "AMPHI",
+    "name_zh": "アンフィ",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-amphi"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "マーコート",
+    "name_en": "MARcourt",
+    "name_zh": "MARcourt",
+    "aliases": [
+      "Mizuiro ind",
+      "mizuiro ind"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-marcourt"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "フリースピリッツ",
+    "name_en": "Free Spirits",
+    "name_zh": "フリースピリッツ",
+    "aliases": [
+      "FREESPIRITS"
+    ],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-free-spirits"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "プチバトー",
+    "name_en": "PETIT BATEAU",
+    "name_zh": "プチバトー",
+    "aliases": [],
+    "category": "服飾／童裝",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-petit-bateau"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "スポーツクエスト",
+    "name_en": "SPORTS QUEST",
+    "name_zh": "スポーツクエスト",
+    "aliases": [
+      "Nike ACG",
+      "NIKE"
+    ],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-sports-quest"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "ヤヌーク",
+    "name_en": "YANUK",
+    "name_zh": "ヤヌーク",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-yanuk"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "ピー・オー・ティー・アール",
+    "name_en": "POTR",
+    "name_zh": "ピー・オー・ティー・アール",
+    "aliases": [
+      "PORTER",
+      "吉田カバン"
+    ],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-potr"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "ビショップ",
+    "name_en": "Bshop",
+    "name_zh": "ビショップ",
+    "aliases": [
+      "BISHOP"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-bshop"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "カンペール",
+    "name_en": "CAMPER",
+    "name_zh": "カンペール",
+    "aliases": [],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-camper"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "ユナイテッドアローズ グリーンレーベル リラクシング",
+    "name_en": "UNITED ARROWS green label relaxing",
+    "name_zh": "ユナイテッドアローズ グリーンレーベル リラクシング",
+    "aliases": [
+      "green label relaxing"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-united-arrows-green-label-relaxing"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "ナノ・ユニバース",
+    "name_en": "NANO universe",
+    "name_zh": "ナノ・ユニバース",
+    "aliases": [
+      "nano universe"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-nano-universe"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "アールエヌエーエヌ リソースコンプレックス",
+    "name_en": "RNA-N Resource Complex",
+    "name_zh": "RNA-N Resource Complex",
+    "aliases": [
+      "RNA-N"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-rna-n-resource-complex"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "タンデイ シーカ",
+    "name_en": "TANDEY SEEKA",
+    "name_zh": "TANDEY SEEKA",
+    "aliases": [
+      "Tandey Seeka"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tandey-seeka"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "タビオ",
+    "name_en": "Tabio",
+    "name_zh": "タビオ",
+    "aliases": [],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tabio"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "アー・ペー・セー",
+    "name_en": "A.P.C.",
+    "name_zh": "アー・ペー・セー",
+    "aliases": [
+      "APC"
+    ],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-a-p-c"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "マリメッコ",
+    "name_en": "Marimekko",
+    "name_zh": "マリメッコ",
+    "aliases": [],
+    "category": "生活雜貨／服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-marimekko"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "マークスアンドウェブ",
+    "name_en": "MARKS&WEB",
+    "name_zh": "マークスアンドウェブ",
+    "aliases": [
+      "MARKS AND WEB"
+    ],
+    "category": "美妝／生活雜貨",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-marks-web"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "クレドラン",
+    "name_en": "CLEDRAN",
+    "name_zh": "クレドラン",
+    "aliases": [],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-cledran"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "ジュエッテ",
+    "name_en": "Jouete",
+    "name_zh": "ジュエッテ",
+    "aliases": [],
+    "category": "珠寶／飾品",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-jouete"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "イー・エム",
+    "name_en": "e.m.",
+    "name_zh": "イー・エム",
+    "aliases": [
+      "em jewelry"
+    ],
+    "category": "珠寶／飾品",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-e-m"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "コレット ギフト",
+    "name_en": "COLETTE GIFT",
+    "name_zh": "コレット ギフト",
+    "aliases": [
+      "Colette Gift"
+    ],
+    "category": "珠寶／飾品",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-colette-gift"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "オーバーライド",
+    "name_en": "OVERRIDE",
+    "name_zh": "オーバーライド",
+    "aliases": [],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-override"
+  },
+  {
+    "facility": "lachic",
+    "floor": "4F",
+    "zone": "",
+    "name_ja": "アネモネ",
+    "name_en": "ANEMONE",
+    "name_zh": "アネモネ",
+    "aliases": [],
+    "category": "珠寶／飾品",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_04.html",
+    "verified": "2026-08-21",
+    "id": "lachic-anemone"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "デンハム",
+    "name_en": "DENHAM",
+    "name_zh": "DENHAM",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-denham"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "クラシコ",
+    "name_en": "Classico",
+    "name_zh": "クラシコ",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-classico"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "ブリーフィング",
+    "name_en": "BRIEFING",
+    "name_zh": "ブリーフィング",
+    "aliases": [],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-briefing"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "ジャーナルスタンダードファニチャー",
+    "name_en": "JOURNAL STANDARD FURNITURE",
+    "name_zh": "ジャーナルスタンダードファニチャー",
+    "aliases": [
+      "Journal Standard Furniture"
+    ],
+    "category": "生活雜貨／家具",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-journal-standard-furniture"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "ソラ",
+    "name_en": "SORA",
+    "name_zh": "ソラ",
+    "aliases": [],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-sora"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "ヘリーハンセン",
+    "name_en": "HELLY HANSEN",
+    "name_zh": "ヘリーハンセン",
+    "aliases": [],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-helly-hansen"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "ニュートラルワークス.",
+    "name_en": "NEUTRALWORKS.",
+    "name_zh": "ニュートラルワークス.",
+    "aliases": [
+      "NEUTRALWORKS"
+    ],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-neutralworks"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "ザ・ノース・フェイス",
+    "name_en": "THE NORTH FACE",
+    "name_zh": "ザ・ノース・フェイス",
+    "aliases": [
+      "North Face",
+      "TNF",
+      "北臉",
+      "北面"
+    ],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-the-north-face"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "カンタベリー",
+    "name_en": "Canterbury",
+    "name_zh": "カンタベリー",
+    "aliases": [],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-canterbury"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "キーン ガラージ",
+    "name_en": "KEEN GARAGE",
+    "name_zh": "キーン ガラージ",
+    "aliases": [
+      "KEEN"
+    ],
+    "category": "鞋包／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-keen-garage"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "アンドワンダー",
+    "name_en": "and wander",
+    "name_zh": "アンドワンダー",
+    "aliases": [
+      "andwander"
+    ],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-and-wander"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "パトリック ラボ",
+    "name_en": "PATRICK LABO",
+    "name_zh": "PATRICK LABO",
+    "aliases": [
+      "PATRICK"
+    ],
+    "category": "鞋包／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-patrick-labo"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "アルヴォーブ",
+    "name_en": "ALBOVE",
+    "name_zh": "ALBOVE",
+    "aliases": [],
+    "category": "服飾／運動",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-albove"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "ムータサローネ",
+    "name_en": "muta SALONE",
+    "name_zh": "muta SALONE",
+    "aliases": [
+      "muta",
+      "muta MARINE"
+    ],
+    "category": "服飾／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-muta-salone"
+  },
+  {
+    "facility": "lachic",
+    "floor": "5F",
+    "zone": "",
+    "name_ja": "マムート",
+    "name_en": "MAMMUT",
+    "name_zh": "MAMMUT",
+    "aliases": [],
+    "category": "運動／戶外",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_05.html",
+    "verified": "2026-08-21",
+    "id": "lachic-mammut"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "カリモク60",
+    "name_en": "Karimoku60",
+    "name_zh": "Karimoku60",
+    "aliases": [
+      "Karimoku 60"
+    ],
+    "category": "生活雜貨／家具",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-karimoku60"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "一枚板家具専門店 アトリエ木馬",
+    "name_en": "Atelier Mokuba",
+    "name_zh": "Atelier Mokuba",
+    "aliases": [
+      "アトリエ木馬"
+    ],
+    "category": "生活雜貨／家具",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-atelier-mokuba"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "クラッシュ ゲート",
+    "name_en": "CRASH GATE",
+    "name_zh": "CRASH GATE",
+    "aliases": [
+      "Crash Gate"
+    ],
+    "category": "生活雜貨／家具",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-crash-gate"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "モモ ナチュラル",
+    "name_en": "MOMO NATURAL",
+    "name_zh": "MOMO NATURAL",
+    "aliases": [
+      "Momo Natural"
+    ],
+    "category": "生活雜貨／家具",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-momo-natural"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "ウニコ",
+    "name_en": "unico",
+    "name_zh": "unico",
+    "aliases": [],
+    "category": "生活雜貨／家具",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-unico"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "デサンジュ インターナショナル",
+    "name_en": "DESSANGE INTERNATIONAL",
+    "name_zh": "DESSANGE INTERNATIONAL",
+    "aliases": [
+      "Dessange"
+    ],
+    "category": "美妝／美容",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-dessange-international"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "コスメ＆エステティック ルミエ･パリ",
+    "name_en": "Lumière Paris",
+    "name_zh": "Lumière Paris",
+    "aliases": [
+      "Lumiere Paris",
+      "ルミエ・パリ"
+    ],
+    "category": "美妝／美容",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-lumi-re-paris"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "グレープフルーツ ムーン",
+    "name_en": "GRAPEFRUIT MOON",
+    "name_zh": "GRAPEFRUIT MOON",
+    "aliases": [
+      "Grapefruit Moon"
+    ],
+    "category": "服飾／古著",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-grapefruit-moon"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "ビアズリー",
+    "name_en": "BEARDSLEY",
+    "name_zh": "BEARDSLEY",
+    "aliases": [],
+    "category": "服飾",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-beardsley"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "リエルショップ",
+    "name_en": "Lier Shop",
+    "name_zh": "Lier Shop",
+    "aliases": [
+      "LIER SHOP"
+    ],
+    "category": "生活雜貨／家具",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-lier-shop"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "クイックリフォーム・F",
+    "name_en": "Quick Reform F",
+    "name_zh": "Quick Reform F",
+    "aliases": [
+      "Quick Reform"
+    ],
+    "category": "服務",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-quick-reform-f"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "テンシャル",
+    "name_en": "TENTIAL",
+    "name_zh": "TENTIAL",
+    "aliases": [],
+    "category": "服飾／機能性",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tential"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "ラ コンフィアンス バイ パリミキ",
+    "name_en": "La Confiance by Paris Miki",
+    "name_zh": "La Confiance by Paris Miki",
+    "aliases": [
+      "PARIS MIKI",
+      "Paris Miki"
+    ],
+    "category": "眼鏡／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-la-confiance-by-paris-miki"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "マスナガ 1905",
+    "name_en": "MASUNAGA1905",
+    "name_zh": "MASUNAGA1905",
+    "aliases": [
+      "MASUNAGA 1905"
+    ],
+    "category": "眼鏡／配件",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-masunaga1905"
+  },
+  {
+    "facility": "lachic",
+    "floor": "6F",
+    "zone": "",
+    "name_ja": "エミーレ",
+    "name_en": "Emile",
+    "name_zh": "Emile",
+    "aliases": [
+      "EMILE"
+    ],
+    "category": "美妝／美容",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_06.html",
+    "verified": "2026-08-21",
+    "id": "lachic-emile"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "鳥開 総本家",
+    "name_en": "Torikai Sohonke",
+    "name_zh": "Torikai Sohonke",
+    "aliases": [
+      "鳥開總本家"
+    ],
+    "category": "餐飲／日式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-torikai-sohonke"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "ひつまぶし名古屋備長",
+    "name_en": "Hitsumabushi Nagoya Bincho",
+    "name_zh": "Hitsumabushi Nagoya Bincho",
+    "aliases": [
+      "名古屋備長",
+      "備長"
+    ],
+    "category": "餐飲／鰻魚",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-hitsumabushi-nagoya-bincho"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "矢場とん",
+    "name_en": "Yabaton",
+    "name_zh": "Yabaton",
+    "aliases": [
+      "矢場豬排"
+    ],
+    "category": "餐飲／豬排",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-yabaton"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "一升びん",
+    "name_en": "Isshobin",
+    "name_zh": "Isshobin",
+    "aliases": [
+      "一升瓶"
+    ],
+    "category": "餐飲／燒肉",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-isshobin"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "タリーズコーヒー＆TEA",
+    "name_en": "TULLY’S COFFEE &TEA",
+    "name_zh": "TULLY’S COFFEE &TEA",
+    "aliases": [
+      "Tullys Coffee",
+      "TULLYS"
+    ],
+    "category": "餐飲／咖啡",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tully-s-coffee-tea"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "オリジナルパンケーキハウス",
+    "name_en": "The Original Pancake House",
+    "name_zh": "The Original Pancake House",
+    "aliases": [
+      "Original Pancake House"
+    ],
+    "category": "餐飲／甜點",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-the-original-pancake-house"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "妻家房",
+    "name_en": "Saikabo",
+    "name_zh": "Saikabo",
+    "aliases": [
+      "妻家房"
+    ],
+    "category": "餐飲／韓式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-saikabo"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "フジヤマ55 RX ラシック スタンド",
+    "name_en": "FUJIYAMA55 RX LACHIC STAND",
+    "name_zh": "FUJIYAMA55 RX LACHIC STAND",
+    "aliases": [
+      "Fujiyama 55"
+    ],
+    "category": "餐飲／拉麵",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-fujiyama55-rx-lachic-stand"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "鯛めし 八十八商店",
+    "name_en": "Tai-meshi Hachijuhachi Shoten",
+    "name_zh": "Tai-meshi Hachijuhachi Shoten",
+    "aliases": [
+      "八十八商店"
+    ],
+    "category": "餐飲／日式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tai-meshi-hachijuhachi-shoten"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "トゥ・ザ・ハーブズ",
+    "name_en": "TO THE HERBS",
+    "name_zh": "TO THE HERBS",
+    "aliases": [
+      "To The Herbs"
+    ],
+    "category": "餐飲／義式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-to-the-herbs"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "ハンバーグ＆グリル マ・メゾン キッチン",
+    "name_en": "Hamburg & Grill Ma Maison Kitchen",
+    "name_zh": "Hamburg & Grill Ma Maison Kitchen",
+    "aliases": [
+      "Ma Maison"
+    ],
+    "category": "餐飲／洋食",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-hamburg-grill-ma-maison-kitchen"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "ベーカリーレストラン　サンマルク",
+    "name_en": "Bakery Restaurant Saint Marc",
+    "name_zh": "Bakery Restaurant Saint Marc",
+    "aliases": [
+      "Saint Marc",
+      "サンマルク"
+    ],
+    "category": "餐飲／麵包",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-bakery-restaurant-saint-marc"
+  },
+  {
+    "facility": "lachic",
+    "floor": "7F",
+    "zone": "",
+    "name_ja": "おぼんdeごはん",
+    "name_en": "Obon de Gohan",
+    "name_zh": "Obon de Gohan",
+    "aliases": [
+      "おぼんdeごはん"
+    ],
+    "category": "餐飲／日式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_07.html",
+    "verified": "2026-08-21",
+    "id": "lachic-obon-de-gohan"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "活魚料理 まるは食堂",
+    "name_en": "Maruha Shokudo",
+    "name_zh": "Maruha Shokudo",
+    "aliases": [
+      "まるは食堂"
+    ],
+    "category": "餐飲／海鮮",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-maruha-shokudo"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "成都 陳麻婆豆腐",
+    "name_en": "Chen Mapo Tofu",
+    "name_zh": "Chen Mapo Tofu",
+    "aliases": [
+      "陳麻婆豆腐"
+    ],
+    "category": "餐飲／中式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-chen-mapo-tofu"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "オイスタールーム バイ ガンボ＆オイスターバー",
+    "name_en": "Oyster Room by Gumbo & Oyster Bar",
+    "name_zh": "Oyster Room by Gumbo & Oyster Bar",
+    "aliases": [
+      "Oyster Room"
+    ],
+    "category": "餐飲／海鮮",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-oyster-room-by-gumbo-oyster-bar"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "ホームズパスタ",
+    "name_en": "HOME’S PASTA",
+    "name_zh": "HOME’S PASTA",
+    "aliases": [
+      "Homes Pasta"
+    ],
+    "category": "餐飲／義式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-home-s-pasta"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "ひさご",
+    "name_en": "Hisago",
+    "name_zh": "Hisago",
+    "aliases": [],
+    "category": "餐飲／天婦羅",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-hisago"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "金沢まいもん寿司 梅鉢亭",
+    "name_en": "Kanazawa Maimon Sushi Umebachitei",
+    "name_zh": "Kanazawa Maimon Sushi Umebachitei",
+    "aliases": [
+      "Kanazawa Maimon Sushi",
+      "金澤Maimon壽司"
+    ],
+    "category": "餐飲／壽司",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-kanazawa-maimon-sushi-umebachitei"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "KOTOBUKI ー寿ー",
+    "name_en": "KOTOBUKI",
+    "name_zh": "KOTOBUKI",
+    "aliases": [],
+    "category": "餐飲／法式和風",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-kotobuki"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "しゃぶしゃぶ 山笑ふ",
+    "name_en": "Shabu-shabu Yamawarau",
+    "name_zh": "Shabu-shabu Yamawarau",
+    "aliases": [
+      "Yamawarau",
+      "山笑ふ"
+    ],
+    "category": "餐飲／涮涮鍋",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-shabu-shabu-yamawarau"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "ABCクッキングスタジオ",
+    "name_en": "ABC Cooking Studio",
+    "name_zh": "ABC Cooking Studio",
+    "aliases": [
+      "ABC Cooking"
+    ],
+    "category": "服務／料理教室",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-abc-cooking-studio"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "お魚と自然薯 とろろ屋",
+    "name_en": "Tororoya",
+    "name_zh": "Tororoya",
+    "aliases": [
+      "とろろ屋"
+    ],
+    "category": "餐飲／日式",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-tororoya"
+  },
+  {
+    "facility": "lachic",
+    "floor": "8F",
+    "zone": "",
+    "name_ja": "うどん・そば・釜飯 かかや",
+    "name_en": "Kakaya",
+    "name_zh": "Kakaya",
+    "aliases": [
+      "かかや"
+    ],
+    "category": "餐飲／麵食",
+    "source_url": "https://www.lachic.jp/nagoya/shops/floor_08.html",
+    "verified": "2026-08-21",
+    "id": "lachic-kakaya"
   }
 ]
