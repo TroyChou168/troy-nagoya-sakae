@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <title>名古屋榮百貨品牌搜尋｜Sakae Shopping Guide</title>
-  <link rel="stylesheet" href="style.css?v=20260821-final5" />
+  <link rel="stylesheet" href="style.css?v=20260821-ui6" />
 </head>
 <body>
   <header class="hero">
@@ -88,8 +88,10 @@
         </div>
         <div class="map-tip">搜尋結果會直接寫出圖上編號；按「看地圖」會自動定位並醒目標示。</div>
         <div class="map-wrap" id="mapWrap">
-          <img src="assets/sakae-map.png" alt="名古屋榮站至矢場町商圈百貨位置圖" />
-          <div id="mapPins" class="map-pins"></div>
+          <div class="map-canvas" id="mapCanvas">
+            <img src="assets/sakae-map.png" alt="名古屋榮站至矢場町商圈百貨位置圖" />
+            <div id="mapPins" class="map-pins"></div>
+          </div>
         </div>
         <div id="mapLegend" class="map-legend" aria-label="地圖標記圖例"></div>
         <div id="selectedFacility" class="facility-detail">
@@ -153,6 +155,6 @@
     <span id="footerUpdated"></span>
   </footer>
 
-  <script src="app.js?v=20260821-final5" defer></script>
+  <script src="app.js?v=20260821-ui6" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const DATA_VERSION = "20260821-final5";
+const DATA_VERSION = "20260821-ui6";
 
 const CATEGORY_GROUPS = [
   { id: "all", label: "全部分類", icon: "✨", match: () => true },
@@ -14,7 +14,10 @@ const CATEGORY_GROUPS = [
 
 const CHARACTER_NAME_RE = /pokemon|pokémon|ポケモン|寶可夢|宝可梦|ちいかわ|chiikawa|kirby|カービィ|卡比|kiddy|キデイ|animate|アニメイト|jump shop|ジャンプショップ|sanrio|サンリオ|snoopy|スヌーピー|miffy|ミッフィー|disney|ディズニー|ghibli|ジブリ/i;
 
-const state = { stores: [], facilities: [], activeFacility: "all", activeCategory: "all", query: "", showAll: false };
+const state = {
+  stores: [], facilities: [], activeFacility: "all", activeCategory: "all",
+  query: "", showAll: false, filterQuery: null, filterOpen: false
+};
 const $ = (s) => document.querySelector(s);
 const els = {};
 
@@ -77,12 +80,90 @@ async function shareUrl(title,url){
 }
 function storeShareUrl(s){
   const u=new URL(location.href); u.search="";
-  u.searchParams.set("q",displayName(s)); u.searchParams.set("mall",s.facility);
+  u.searchParams.set("q",displayName(s));
   return u.toString();
 }
 function visibleFacilities(){ return state.facilities.filter(f=>f.map_pin); }
 function mapIndexById(id){ return visibleFacilities().findIndex(f=>f.id===id)+1; }
 function mapIndexBadge(id){ const n=mapIndexById(id); return n>0 ? `${n} 號` : "未標"; }
+
+
+function resetScope({keepPending=false}={}){
+  state.activeFacility="all";
+  state.activeCategory="all";
+  state.showAll=false;
+  state.filterQuery=keepPending ? "__pending__" : null;
+  document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.id==="all"));
+  document.querySelectorAll(".category-chip").forEach(b=>b.classList.toggle("active",b.dataset.id==="all"));
+}
+function setFilterOpen(open){
+  state.filterOpen=!!open;
+  document.body.classList.toggle("filter-open",state.filterOpen);
+  if(els.searchFilterBtn){
+    els.searchFilterBtn.setAttribute("aria-expanded",String(state.filterOpen));
+    els.searchFilterBtn.textContent=state.filterOpen?"收起篩選":"篩選";
+  }
+}
+function setSearchMode(active){
+  document.body.classList.toggle("search-mode",!!active);
+  if(!active) setFilterOpen(false);
+  if(els.searchFilterBtn) els.searchFilterBtn.hidden=!active;
+}
+function matchedFacilityIds(results){
+  return [...new Set(results.map(s=>s.facility))].filter(id=>facilityById(id)?.map_pin);
+}
+function focusMapOnFacilities(ids){
+  if(!ids?.length || !els.mapWrap || !els.mapCanvas) return;
+  const ys=ids.map(id=>facilityById(id)?.map_pin?.y).filter(v=>Number.isFinite(v));
+  if(!ys.length) return;
+  requestAnimationFrame(()=>{
+    const canvasH=els.mapCanvas.scrollHeight;
+    const viewH=els.mapWrap.clientHeight;
+    if(!canvasH || !viewH || canvasH<=viewH){ els.mapWrap.scrollTop=0; return; }
+    const centerY=(ys.reduce((a,b)=>a+b,0)/ys.length)/100*canvasH;
+    els.mapWrap.scrollTop=Math.max(0,Math.min(canvasH-viewH,centerY-viewH/2));
+  });
+}
+function updateSearchMap(results){
+  if(!state.query.trim()){
+    document.querySelectorAll("#mapPins .map-pin, #dialogMapPins .map-pin").forEach(pin=>{
+      pin.classList.remove("search-match","search-dim","active");
+    });
+    document.querySelectorAll(".legend-item").forEach(item=>item.classList.remove("search-match","search-dim","active"));
+    if(els.mapWrap) els.mapWrap.scrollTop=0;
+    return;
+  }
+  const ids=matchedFacilityIds(results);
+  const idSet=new Set(ids);
+  document.querySelectorAll("#mapPins .map-pin, #dialogMapPins .map-pin").forEach(pin=>{
+    const matched=idSet.has(pin.dataset.id);
+    pin.classList.toggle("search-match",matched);
+    pin.classList.toggle("search-dim",state.query.trim() && ids.length>0 && !matched);
+    pin.classList.remove("active");
+  });
+  document.querySelectorAll(".legend-item").forEach(item=>{
+    item.classList.toggle("search-match",idSet.has(item.dataset.id));
+    item.classList.toggle("search-dim",state.query.trim() && ids.length>0 && !idSet.has(item.dataset.id));
+  });
+  if(ids.length===1) showFacilityDetail(ids[0]);
+  focusMapOnFacilities(ids);
+}
+function startQuery(newQuery,{preservePendingFilter=false}={}){
+  const oldQuery=state.query;
+  const q=newQuery.trim();
+  if(q!==oldQuery){
+    const canKeep = preservePendingFilter && state.filterQuery==="__pending__";
+    const currentFilterWasChosenForOldQuery = state.filterQuery && state.filterQuery!=="__pending__" && state.filterQuery===oldQuery;
+    if(!canKeep && (oldQuery==="" || currentFilterWasChosenForOldQuery || state.activeFacility!=="all" || state.activeCategory!=="all")){
+      resetScope();
+    }
+    if(canKeep) state.filterQuery=q;
+  }
+  state.query=q;
+  state.showAll=false;
+  els.clearBtn.hidden=!q;
+  renderResults();
+}
 
 async function loadData(){
   const [facRes,storeRes] = await Promise.all([
@@ -92,11 +173,15 @@ async function loadData(){
   if(!facRes.ok || !storeRes.ok) throw new Error("資料檔載入失敗");
   state.facilities=await facRes.json(); state.stores=await storeRes.json();
 
+  // 只接受分享連結中的 q；每次重新進站都不沿用百貨／分類篩選。
   const params=new URLSearchParams(location.search);
-  const q=params.get("q"), mall=params.get("mall"), cat=params.get("cat");
-  if(mall && state.facilities.some(f=>f.id===mall)) state.activeFacility=mall;
-  if(cat && CATEGORY_GROUPS.some(g=>g.id===cat)) state.activeCategory=cat;
+  const q=params.get("q");
+  state.activeFacility="all";
+  state.activeCategory="all";
+  state.filterQuery=null;
   if(q){ state.query=q; els.searchInput.value=q; els.clearBtn.hidden=false; }
+  // 讀取一次後立刻清掉網址參數，重新整理會回到乾淨的重新搜尋狀態。
+  if(location.search) history.replaceState(null,"",location.pathname + location.hash);
 
   initFilters(); initCategoryFilters(); renderPins(); renderMapLegend(); renderFacilityCards();
   const dates=state.stores.map(s=>s.verified).filter(Boolean).sort();
@@ -130,17 +215,23 @@ function initCategoryFilters(){
   }
 }
 function setFacility(id, showStores=false){
-  state.activeFacility=id; if(showStores) state.showAll=true;
+  state.activeFacility=id;
+  if(showStores && !state.query) state.showAll=true;
+  if(state.query) state.filterQuery=state.query; else if(id!=="all") state.filterQuery="__pending__";
   document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
   document.querySelectorAll(".map-pin").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
   document.querySelectorAll(".legend-item").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
   if(id!=="all") showFacilityDetail(id);
-  syncUrl(); renderResults();
+  renderResults();
+  if(state.query) setFilterOpen(false);
 }
 function setCategory(id){
-  state.activeCategory=id; state.showAll=true;
+  state.activeCategory=id;
+  if(!state.query) state.showAll=true;
+  if(state.query) state.filterQuery=state.query; else if(id!=="all") state.filterQuery="__pending__";
   document.querySelectorAll(".category-chip").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
-  syncUrl(); renderResults();
+  renderResults();
+  if(state.query) setFilterOpen(false);
 }
 function filteredStores(){
   let arr=state.stores;
@@ -150,17 +241,25 @@ function filteredStores(){
   return state.showAll ? [...arr].sort((a,b)=> (a.facility+a.floor+displayName(a)).localeCompare(b.facility+b.floor+displayName(b),"zh-Hant")) : [];
 }
 function renderResults(){
-  const results=filteredStores(); els.results.innerHTML="";
-  const hasIntent=state.query.trim() || state.showAll || state.activeFacility!=="all" || state.activeCategory!=="all";
+  const results=filteredStores();
+  const searching=!!state.query.trim();
+  setSearchMode(searching);
+  els.results.innerHTML="";
+  const hasIntent=searching || state.showAll || state.activeFacility!=="all" || state.activeCategory!=="all";
   els.emptyState.classList.toggle("hidden",hasIntent && results.length>0);
-  if(hasIntent && !results.length){els.emptyState.classList.remove("hidden");els.emptyState.innerHTML="<div class=\"empty-illustration\">🔍</div><strong>找不到符合店家。</strong><span>可改用英文／日文原名，或切回「全部分類」再找。</span>";}
-  else if(!hasIntent){els.emptyState.innerHTML="<div class=\"empty-illustration\">🛍️</div><strong>先輸入品牌名稱。</strong><span>中、英、日文皆可；也可以點分類或地圖上的百貨直接找。</span>";}
+  if(hasIntent && !results.length){
+    els.emptyState.classList.remove("hidden");
+    els.emptyState.innerHTML="<div class=\"empty-illustration\">🔍</div><strong>找不到符合店家。</strong><span>可改用英文／日文原名，或打開篩選後切回全部商場、全部分類。</span>";
+  } else if(!hasIntent){
+    els.emptyState.innerHTML="<div class=\"empty-illustration\">🛍️</div><strong>先輸入品牌名稱。</strong><span>中、英、日文皆可；也可以點分類或地圖上的百貨直接找。</span>";
+  }
   els.resultCount.textContent=results.length;
   let title=state.query?`「${state.query}」搜尋結果`:"全部店家";
   if(!state.query && state.activeFacility!=="all") title=facilityById(state.activeFacility)?.name_zh || title;
   if(!state.query && state.activeCategory!=="all") title=CATEGORY_GROUPS.find(g=>g.id===state.activeCategory)?.label || title;
   els.resultsTitle.textContent=title;
-  for(const s of results){els.results.append(renderStoreCard(s));}
+  for(const store of results) els.results.append(renderStoreCard(store));
+  updateSearchMap(results);
 }
 function renderStoreCard(s){
   const f=facilityById(s.facility)||{}; const g=groupForStore(s); const card=document.createElement("article"); card.className="result-card"; card.tabIndex=0;
@@ -225,28 +324,44 @@ function renderFacilityCards(){
   }
 }
 function syncUrl(){
-  const u=new URL(location.href);
-  if(state.query)u.searchParams.set("q",state.query);else u.searchParams.delete("q");
-  if(state.activeFacility!=="all")u.searchParams.set("mall",state.activeFacility);else u.searchParams.delete("mall");
-  if(state.activeCategory!=="all")u.searchParams.set("cat",state.activeCategory);else u.searchParams.delete("cat");
-  history.replaceState(null,"",u);
+  // 一般搜尋不寫回網址，避免重新整理或再次進站時卡在舊搜尋／舊篩選。
+  if(location.search) history.replaceState(null,"",location.pathname + location.hash);
 }
 function setElderMode(enabled){
   document.body.classList.toggle("elder-mode",enabled); els.elderModeBtn.setAttribute("aria-pressed",String(enabled));
   els.elderModeBtn.textContent=enabled?"A− 一般字體":"A+ 大字模式"; localStorage.setItem("elderMode",enabled?"1":"0");
 }
 function bind(){
-  Object.assign(els,{searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),results:$("#results"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),mapPanel:$("#mapPanel"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast")});
-  els.searchForm.addEventListener("submit",e=>e.preventDefault());
-  els.searchInput.addEventListener("input",()=>{state.query=els.searchInput.value.trim();state.showAll=false;els.clearBtn.hidden=!state.query;syncUrl();renderResults();});
-  els.clearBtn.addEventListener("click",()=>{els.searchInput.value="";state.query="";state.showAll=false;els.clearBtn.hidden=true;syncUrl();renderResults();els.searchInput.focus();});
-  els.quickSearch.addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;els.searchInput.value=b.dataset.q;state.query=b.dataset.q;state.showAll=false;els.clearBtn.hidden=false;syncUrl();renderResults();});
-  els.showAllBtn.addEventListener("click",()=>{state.query="";els.searchInput.value="";els.clearBtn.hidden=true;state.showAll=true;syncUrl();renderResults();});
-  $("#openMapBtn").addEventListener("click",()=>els.mapDialog.showModal()); $("#closeMapBtn").addEventListener("click",()=>els.mapDialog.close());
+  Object.assign(els,{
+    searchForm:$("#searchForm"),searchInput:$("#searchInput"),clearBtn:$("#clearBtn"),quickSearch:$("#quickSearch"),
+    facilityFilters:$("#facilityFilters"),categoryFilters:$("#categoryFilters"),dataStatus:$("#dataStatus"),showAllBtn:$("#showAllBtn"),
+    results:$("#results"),resultsTitle:$("#resultsTitle"),resultCount:$("#resultCount"),emptyState:$("#emptyState"),
+    mapPanel:$("#mapPanel"),mapWrap:$("#mapWrap"),mapCanvas:$("#mapCanvas"),mapPins:$("#mapPins"),selectedFacility:$("#selectedFacility"),
+    mapLegend:$("#mapLegend"),facilityCards:$("#facilityCards"),footerUpdated:$("#footerUpdated"),mapDialog:$("#mapDialog"),
+    dialogMapPins:$("#dialogMapPins"),elderModeBtn:$("#elderModeBtn"),shareSiteBtn:$("#shareSiteBtn"),toast:$("#toast"),
+    searchFilterBtn:$("#searchFilterBtn"),toolbar:document.querySelector(".toolbar")
+  });
+  els.searchForm.addEventListener("submit",e=>{ e.preventDefault(); els.searchInput.blur(); });
+  els.searchInput.addEventListener("input",()=>startQuery(els.searchInput.value,{preservePendingFilter:state.filterQuery==="__pending__"}));
+  els.clearBtn.addEventListener("click",()=>{
+    els.searchInput.value=""; state.query=""; resetScope(); els.clearBtn.hidden=true; setSearchMode(false); renderResults(); els.searchInput.focus();
+  });
+  els.quickSearch.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-q]"); if(!b)return;
+    resetScope(); els.searchInput.value=b.dataset.q; startQuery(b.dataset.q); els.searchInput.blur();
+  });
+  els.showAllBtn.addEventListener("click",()=>{
+    state.query=""; els.searchInput.value=""; els.clearBtn.hidden=true; resetScope(); state.showAll=true; setSearchMode(false); renderResults();
+  });
+  els.searchFilterBtn?.addEventListener("click",()=>setFilterOpen(!state.filterOpen));
+  $("#openMapBtn").addEventListener("click",()=>els.mapDialog.showModal());
+  $("#closeMapBtn").addEventListener("click",()=>els.mapDialog.close());
   els.mapDialog.addEventListener("click",e=>{if(e.target===els.mapDialog)els.mapDialog.close();});
   els.elderModeBtn.addEventListener("click",()=>setElderMode(!document.body.classList.contains("elder-mode")));
   els.shareSiteBtn.addEventListener("click",()=>shareUrl("名古屋榮百貨品牌搜尋",location.href));
+  window.addEventListener("resize",()=>{ if(state.query) focusMapOnFacilities(matchedFacilityIds(filteredStores())); });
   setElderMode(localStorage.getItem("elderMode")==="1");
+  if(els.searchFilterBtn) els.searchFilterBtn.hidden=true;
 }
 
 document.addEventListener("DOMContentLoaded",async()=>{bind();try{await loadData();}catch(err){console.error(err);els.dataStatus.textContent="資料載入失敗：請確認 data/*.json 與 GitHub Pages 路徑。";}});
