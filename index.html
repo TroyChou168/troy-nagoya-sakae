@@ -4,15 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#111827" />
+  <meta name="color-scheme" content="light" />
   <meta name="description" content="名古屋榮站・矢場町百貨品牌樓層與地下街出口搜尋攻略" />
   <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <title>名古屋榮百貨品牌搜尋｜Sakae Shopping Guide</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20260823-1" />
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">跳到主要內容</a>
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-bar">
@@ -21,7 +23,7 @@
           <h1>榮百貨品牌搜尋</h1>
         </div>
         <div class="hero-actions">
-          <button id="elderModeBtn" class="hero-action" type="button" aria-pressed="false">A+ 大字模式</button>
+          <button id="largeTextBtn" class="hero-action" type="button" aria-pressed="false">A+ 大字模式</button>
           <button id="shareSiteBtn" class="hero-action" type="button">分享網站</button>
         </div>
       </div>
@@ -49,17 +51,17 @@
       <div id="quickSearch" class="quick-search" aria-label="熱門搜尋">
         <button data-q="MUJI">MUJI</button><button data-q="寶可夢">寶可夢</button>
         <button data-q="LOEWE">LOEWE</button><button data-q="松本清">松本清</button>
-        <button data-q="LOFT">LOFT</button><button data-q="Onitsuka Tiger">鬼塚虎</button><button data-q="Cartier">Cartier</button><button data-q="鰻富士">鰻富士</button>
+        <button data-q="LOFT">LOFT</button><button data-q="Onitsuka Tiger">鬼塚虎</button><button data-q="Cartier">Cartier</button><button data-q="鰻富士">鰻富士</button><button data-q="SPORTS DEPO">SPORTS DEPO</button>
       </div>
     </div>
   </header>
 
-  <main class="page-shell">
-    <section class="toolbar" aria-label="篩選器">
+  <main id="mainContent" class="page-shell">
+    <section id="filterToolbar" class="toolbar" aria-label="篩選器">
       <div class="toolbar-head">
         <div>
           <div class="filter-title"><span>🧭</span><strong>快速篩選</strong></div>
-          <p class="toolbar-note">可先點商場，再搜品牌；結果會顯示地圖編號、樓層與出口。</p>
+          <p class="toolbar-note">可先點設施，再搜品牌；結果會顯示地圖編號、樓層與出口。</p>
         </div>
         <div class="toolbar-row top-row">
           <span id="dataStatus" class="muted">載入資料中…</span>
@@ -78,7 +80,7 @@
     </section>
 
     <section id="searchSection" class="content-grid">
-      <aside class="map-panel" id="mapPanel">
+      <aside class="map-panel" id="mapPanel" aria-label="榮商圈位置圖">
         <div class="section-heading map-heading">
           <div>
             <p class="kicker">AREA MAP</p>
@@ -88,7 +90,7 @@
         </div>
         <div class="map-tip">搜尋結果會直接寫出圖上編號；按「看地圖」會自動定位並醒目標示。</div>
         <div class="map-wrap" id="mapWrap">
-          <img src="assets/sakae-map.png" alt="名古屋榮站至矢場町商圈百貨位置圖" />
+          <img src="assets/sakae-map.svg" alt="名古屋榮站至矢場町商圈設施位置示意圖" decoding="async" />
           <div id="mapPins" class="map-pins"></div>
         </div>
         <div id="mapLegend" class="map-legend" aria-label="地圖標記圖例"></div>
@@ -97,15 +99,15 @@
         </div>
       </aside>
 
-      <div class="results-panel">
+      <div class="results-panel" aria-busy="true">
         <div class="section-heading">
           <div>
             <p class="kicker">SEARCH RESULT</p>
             <h2 id="resultsTitle">搜尋品牌</h2>
           </div>
           <div class="result-heading-actions">
-            <button id="searchFilterBtn" class="search-filter-btn" type="button" aria-expanded="false">篩選</button>
-            <span id="resultCount" class="count-badge">0</span>
+            <button id="searchFilterBtn" class="search-filter-btn" type="button" aria-expanded="false" aria-controls="filterToolbar">篩選</button>
+            <span id="resultCount" class="count-badge" role="status" aria-live="polite" aria-atomic="true">0 筆</span>
           </div>
         </div>
         <div id="emptyState" class="empty-state">
@@ -113,7 +115,7 @@
           <strong>先輸入品牌名稱。</strong>
           <span>中、英、日文皆可；也可以點分類或地圖上的百貨直接找。</span>
         </div>
-        <div id="results" class="results" aria-live="polite"></div>
+        <div id="results" class="results"></div>
       </div>
     </section>
 
@@ -136,12 +138,12 @@
     </section>
   </main>
 
-  <dialog id="mapDialog" class="map-dialog">
+  <dialog id="mapDialog" class="map-dialog" aria-labelledby="mapDialogTitle">
     <div class="dialog-bar">
-      <strong>榮商圈位置圖</strong><button id="closeMapBtn" aria-label="關閉">×</button>
+      <strong id="mapDialogTitle">榮商圈位置圖</strong><button id="closeMapBtn" type="button" aria-label="關閉地圖">×</button>
     </div>
     <div class="dialog-map-wrap">
-      <img src="assets/sakae-map.png" alt="名古屋榮商圈百貨地圖放大版" />
+      <img src="assets/sakae-map.svg" alt="名古屋榮商圈設施位置示意圖放大版" />
       <div id="dialogMapPins" class="map-pins"></div>
     </div>
   </dialog>
@@ -153,6 +155,7 @@
     <span id="footerUpdated"></span>
   </footer>
 
-  <script src="app.js" defer></script>
+  <noscript><p class="noscript">此工具需要啟用 JavaScript 才能搜尋店家。</p></noscript>
+  <script src="app.js?v=20260823-1" defer></script>
 </body>
 </html>

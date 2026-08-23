@@ -2,13 +2,13 @@
 
 一個完全靜態、可直接放到 GitHub Pages 的「名古屋榮站～矢場町」購物攻略。輸入中文、英文或日文店名，立即顯示商場、樓層、地下街／出口與步行方式。
 
-目前內建 **1,423 筆**可搜尋店家／品牌資料、18 個商場／設施（2026-08-21 全館重新校對）。其中三越部分包含官方 `BRAND LIST` 的「取扱品牌」，會在結果中明確標示，不冒充獨立專櫃。本次再以 LACHIC 官方 9 個樓層頁逐樓核對，LACHIC 由 64 筆擴充為 **127 筆**；並確認名古屋 PARCO 的 LOWRYS FARM（西館4F）、SNIDEL（西館2F）仍在資料庫。新版另外加入：
+目前內建 **1,591 筆**可搜尋店家／品牌資料、**21 個商場／設施**（2026-08-23 盤查）。本次修復一筆資料回退：恢復 BINO 榮、Blossa，以及 Oasis 21、森之地下街、Sunshine Sakae、SKYLE、中日大樓、PARCO 的漏失項目；保留較新的 LACHIC 127 筆，並新增 Nadya Park 17 個消費者可到訪店家。三越部分包含官方 `BRAND LIST` 的取扱品牌，結果會明確標示，不冒充獨立專櫃。新版另外加入：
 
-- 大分類快捷鍵：精品／服飾、美妝／藥妝、角色／動漫、餐飲／甜點、生活／雜貨、鞋包／飾品、3C／相機、服務／其他。
+- 大分類快捷鍵：精品／服飾、美妝／藥妝、角色／動漫、餐飲／甜點、生活／雜貨、鞋包／飾品、運動／戶外、3C／相機、服務／其他。
 - 「A+ 大字」模式：字體、按鈕、結果卡、出口資訊一起放大，設定會記住。
-- 每個搜尋結果都有「分享這家」，朋友點開網址後直接看到該店搜尋結果。
-- 百貨快速定位卡改成圖像化的小地圖縮圖。
-- 手機可加入主畫面，之後像 App 一樣一點就開。
+- 每個搜尋結果都有「分享這家」，網址使用店家 ID，能精確開啟同名品牌的指定分店，舊版 `?q=` 分享連結也仍可用。
+- 自行繪製的輕量商圈示意圖，不再依賴外部地圖底圖。
+- 顯示全部時每次載入 60 筆，避免一次建立上千張卡片；網站也具備離線快取。
 - `noindex` + `robots.txt`：盡量避免被搜尋引擎收錄，適合「網址只傳親友」的半公開使用方式。
 
 > 注意：`noindex` 不是密碼保護。知道網址的人仍然可以開啟。GitHub Pages 一般個人方案並沒有「只有拿到網址的人才能開、又不需登入」這種真正的權限模式。
@@ -33,12 +33,12 @@
 4. 如果使用 GitHub Free，選 `Public` 最省事；如果你有 GitHub Pro，可以把原始碼 repository 設為 Private，但 Pages 網站本身仍通常是公開網址。
 5. 按 `Create repository`。
 6. 在空白 repository 頁面選 `uploading an existing file`。
-7. 把本專案資料夾裡的 **全部內容** 拖進去。注意：要上傳 `index.html`、`style.css`、`app.js`、`assets`、`data`、`.github` 等本身，不要外面再包一層資料夾。
+7. 把本專案資料夾裡的 **全部內容** 拖進去。注意：要上傳 `index.html`、`style.css`、`app.js`、`sw.js`、`assets`、`data`、`.github` 等本身，不要外面再包一層資料夾。
 8. 下方按 `Commit changes`。
 9. Repository → `Settings` → 左側 `Pages`。
-10. `Build and deployment` → `Source` 選 `GitHub Actions`。
-11. 點上方 `Actions`，等待 `Update stores and deploy GitHub Pages` 變成綠色勾勾。
-12. 回 `Settings → Pages`，GitHub 會顯示正式網址。
+10. `Build and deployment` → `Source` 選 `Deploy from a branch`。
+11. Branch 選 `main`，資料夾選 `/(root)`，按 `Save`。
+12. 點上方 `Actions`，確認 `Validate guide data` 顯示綠色勾勾；回 `Settings → Pages` 可看到正式網址。
 
 之後你只要把那個網址丟 LINE 群組即可。
 
@@ -53,17 +53,19 @@
 
 ## 資料分類狀況
 
-`data/stores.json` 每筆都有 `category` 欄位，但部分商場的官方樓層頁只提供「店名＋樓層」，所以目前有一部分紀錄仍是空白分類。新版網站會把已有分類重新整理成旅客較容易理解的 8 大類；未分類品牌仍可正常用中／英／日文搜尋、按商場找、按樓層找，不會消失。
+`data/stores.json` 每筆都有 `category` 欄位，但部分商場的官方樓層頁只提供「店名＋樓層」，所以仍有一部分紀錄是空白分類。網站會把已有分類重新整理成旅客較容易理解的 9 大類；未分類品牌仍可用中／英／日文搜尋、按商場或樓層找，不會消失。
 
 ## 資料結構
 
 - `data/facilities.json`：商場、車站、地下街出口、走法、地圖標記。
 - `data/stores.json`：網站實際讀取的店家資料。
 - `data/stores.seed.json`：安全基準資料。
-- `scripts/build_seed.py`：人工校對資料與中／英／日別名。
+- `scripts/build_seed.py`：保留歷史人工基準與別名；不作日常更新使用。
 - `scripts/update_stores.py`：從官方商場頁嘗試更新店家。
-- `.github/workflows/pages.yml`：每週自動更新並部署 Pages。
+- `scripts/validate_data.py`：檢查筆數、ID、設施引用、資料同步及常用搜尋。
+- `.github/workflows/validate.yml`：每次上傳先跑資料檢查；不會在背景自動改寫店家名單。
 - `SOURCES.md`：人工校對時使用的主要官方來源。
+- `AUDIT_2026-08-23.md`：本次漏店盤查、修正內容與仍待決定的收錄範圍。
 
 ## 本機預覽
 
@@ -75,6 +77,6 @@ python -m http.server 8000
 
 然後開 `http://localhost:8000/`。
 
-## 地圖注意事項
+## 地圖說明
 
-`assets/sakae-map.png` 是目前網站使用的底圖。你提供的原圖右上角本身標示 `Original map: Sakae Chika / Arranged map: Centrip Japan`，若要真正公開發布，仍建議確認公開使用／改作授權。本站的商場定位點與搜尋資料是 HTML/JSON 獨立資料，之後換自行繪製地圖不必重寫搜尋功能。
+`assets/sakae-map.svg` 是本專案自行繪製的方向示意圖，用來快速理解榮站、久屋大通與矢場町的相對位置；不是精密導航地圖。實際步行仍請配合結果中的官方入口資訊及現場指標。

@@ -521,6 +521,7 @@ for s in stores:
     s['id']=base if used_ids[base]==1 else f"{base}-{used_ids[base]}"
     out.append(s)
 
-(ROOT/'data'/'stores.seed.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
-(ROOT/'data'/'stores.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
-print(f"wrote {len(out)} stores")
+if __name__ == "__main__":
+    (ROOT/'data'/'stores.seed.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
+    (ROOT/'data'/'stores.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
+    print(f"wrote {len(out)} stores")

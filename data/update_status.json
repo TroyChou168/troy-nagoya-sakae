@@ -1,6 +1,31 @@
 {
-  "generated": "2026-08-21",
-  "mode": "bundled-curated-seed",
-  "count": 630,
-  "note": "Bundled data is ready for offline/static use. GitHub Actions attempts a weekly refresh from supported official facility directories and keeps the seed when a parser fails its safety threshold."
+  "generated": "2026-08-23",
+  "strategy": "official-audit-merge-never-shrink",
+  "baseline_total": 1591,
+  "total_records": 1591,
+  "facility_count": 21,
+  "facility_counts": {
+    "central-park": 89,
+    "oasis21": 31,
+    "mori-chikagai": 86,
+    "sakaechika": 67,
+    "sunshine-sakae": 12,
+    "maruei-galleria": 28,
+    "skyle-nova-melsa": 72,
+    "haera": 65,
+    "mitsukoshi": 339,
+    "lachic": 127,
+    "chunichi-building": 80,
+    "matsuzakaya": 186,
+    "zero-gate": 8,
+    "parco": 306,
+    "apple-sakae": 1,
+    "donki-sakae-3chome": 1,
+    "donki-sakae": 1,
+    "rayard-hisaya": 37,
+    "bino-sakae": 20,
+    "blossa": 18,
+    "nadya-park": 17
+  },
+  "note": "Official audit restored the accidentally rolled-back facilities, retained the newer LACHIC directory, and added Nadya Park's current consumer-facing shop list."
 }

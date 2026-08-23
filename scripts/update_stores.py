@@ -3,15 +3,17 @@
 
 Design goals:
 - Never destroy the bundled verified seed when a website changes its HTML.
-- Replace a facility only when a parser returns a plausible number of stores.
+- Never replace a facility with fewer rows than its verified baseline.
 - Preserve curated Traditional-Chinese/English aliases from the seed.
+- Preserve existing IDs for matched stores so links and references remain stable.
 - Add romaji for newly discovered Japanese-only shops so English-keyboard search works.
 
-This runs in GitHub Actions. It intentionally has no external database.
+Run this manually when reviewing official-directory changes. The repository workflow only
+validates committed output; it does not publish unattended scraper results.
 """
 from __future__ import annotations
-import json, re, sys, time, unicodedata
-from collections import defaultdict
+import hashlib, json, re, sys, time, unicodedata
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -92,8 +94,9 @@ def mk(facility: str, floor: str, name: str, source: str, category="", zone="") 
 def dedupe(items):
     out=[]; seen=set()
     for s in items:
-        k=(s["facility"], clean(s.get("floor","")), key(s.get("name_ja") or s.get("name_en") or s.get("name_zh")))
-        if not k[2] or k in seen: continue
+        k=(s["facility"], clean(s.get("floor","")).casefold(), clean(s.get("zone","")).casefold(),
+           key(s.get("name_ja") or s.get("name_en") or s.get("name_zh")))
+        if not k[3] or k in seen: continue
         seen.add(k); out.append(s)
     return out
 
@@ -352,47 +355,104 @@ SCRAPERS={
 }
 
 def preserve_curated(new_items, old_items):
-    # Match primarily by normalized store name; keep aliases / curated translations from seed.
-    lookup={}
-    for s in old_items:
-        for n in [s.get("name_ja"),s.get("name_en"),s.get("name_zh"),*(s.get("aliases") or [])]:
-            if n: lookup.setdefault(key(n),s)
+    """Keep curated fields and IDs when a fresh row matches an existing store.
+
+    A name can occur on several floors or in adjacent underground-street units. Prefer an
+    exact floor+zone match, then a unique floor match, and only then a facility-wide unique
+    name match. This avoids handing the same ID to two branches of a chain.
+    """
+    old_names=[]
+    for old in old_items:
+        old_names.append({key(n) for n in [old.get("name_ja"),old.get("name_en"),old.get("name_zh"),
+                                           *(old.get("aliases") or [])] if n and key(n)})
+    used_old=set()
     for s in new_items:
-        old=lookup.get(key(s.get("name_ja", "")))
-        if old:
-            for field in ["name_en","name_zh","aliases","category"]:
-                if old.get(field): s[field]=old[field]
-            # Curated underground-street zone / shop number is often more useful than the
-            # generic floor returned by a fresh directory scrape. Keep it when available.
-            if old.get("zone"): s["zone"]=old["zone"]
+        names={key(n) for n in [s.get("name_ja"),s.get("name_en"),s.get("name_zh"),
+                                *(s.get("aliases") or [])] if n and key(n)}
+        candidates=[(i,old) for i,old in enumerate(old_items)
+                    if i not in used_old and names.intersection(old_names[i])]
+        exact=[(i,old) for i,old in candidates
+               if clean(old.get("floor","")).casefold()==clean(s.get("floor","")).casefold()
+               and clean(old.get("zone","")).casefold()==clean(s.get("zone","")).casefold()]
+        same_floor=[(i,old) for i,old in candidates
+                    if clean(old.get("floor","")).casefold()==clean(s.get("floor","")).casefold()]
+        match=(exact[0] if len(exact)==1 else
+               same_floor[0] if len(same_floor)==1 else
+               candidates[0] if len(candidates)==1 else None)
+        if not match: continue
+        old_index,old=match; used_old.add(old_index)
+        for field in ["name_en","name_zh","aliases","category"]:
+            if old.get(field): s[field]=old[field]
+        # Curated underground-street zone / shop number is often more useful than the
+        # generic floor returned by a fresh directory scrape. Keep it when available.
+        if old.get("zone"): s["zone"]=old["zone"]
+        if old.get("id"): s["id"]=old["id"]
     return new_items
 
+def merge_without_shrinking(fresh_items, old_items):
+    """Overlay matched fresh rows while retaining every unmatched baseline row."""
+    fresh_ids={s.get("id") for s in fresh_items if s.get("id")}
+    retained=[s for s in old_items if not s.get("id") or s.get("id") not in fresh_ids]
+    return dedupe([*fresh_items,*retained])
+
 def assign_ids(items):
-    counts=defaultdict(int)
+    # Reserve every unique existing ID first so newly generated IDs cannot steal it merely
+    # because a scraper changed row order. Duplicate existing IDs are repaired below.
+    used=set()
     for s in items:
+        existing=clean(s.get("id",""))
+        if existing and existing not in used:
+            s["id"]=existing; used.add(existing)
+        else:
+            s.pop("id",None)
+
+    for s in items:
+        if s.get("id"): continue
         base=re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKC",s.get("name_en") or s.get("name_ja") or "shop").lower()).strip("-") or "shop"
-        prefix=f"{s['facility']}-{base}"; counts[prefix]+=1; s["id"]=prefix if counts[prefix]==1 else f"{prefix}-{counts[prefix]}"
+        prefix=f"{s['facility']}-{base}"
+        candidate=prefix
+        if candidate in used:
+            identity="|".join([s.get("facility",""),clean(s.get("floor","")),clean(s.get("zone","")),
+                               key(s.get("name_ja") or s.get("name_en") or s.get("name_zh"))])
+            candidate=f"{prefix}-{hashlib.sha1(identity.encode('utf-8')).hexdigest()[:8]}"
+            suffix=2
+            while candidate in used:
+                candidate=f"{prefix}-{hashlib.sha1(identity.encode('utf-8')).hexdigest()[:8]}-{suffix}"
+                suffix+=1
+        s["id"]=candidate; used.add(candidate)
     return items
 
 def main():
     seed=json.loads((DATA/"stores.seed.json").read_text(encoding="utf-8"))
     by_fac=defaultdict(list)
     for s in seed: by_fac[s["facility"]].append(s)
-    status={"generated":TODAY,"sources":{}}
+    status={"generated":TODAY,"strategy":"merge-with-curated-baseline-never-shrink","sources":{}}
 
     for fac,fn in SCRAPERS.items():
+        old_items=by_fac.get(fac,[])
         try:
             fresh=dedupe(fn())
             threshold=MIN_EXPECTED.get(fac,5)
             if len(fresh)>=threshold:
-                fresh=preserve_curated(fresh,by_fac.get(fac,[])); by_fac[fac]=fresh
-                status["sources"][fac]={"ok":True,"count":len(fresh),"url":FACILITY_URLS.get(fac,"")}
-                print(f"[OK] {fac}: {len(fresh)}")
+                fresh=preserve_curated(fresh,old_items)
+                # Always retain unmatched baseline rows. A parser can return the same or a
+                # larger count while still omitting a valid shop and adding unrelated text.
+                # Confirmed closures are therefore removed only during a reviewed audit.
+                output=merge_without_shrinking(fresh,old_items)
+                mode="merged_no_shrink"
+                print(f"[MERGE] {fac}: parser got {len(fresh)}, kept/merged to {len(output)}")
+                by_fac[fac]=output
+                status["sources"][fac]={"ok":True,"count":len(fresh),"baseline_count":len(old_items),
+                                           "output_count":len(output),"mode":mode,
+                                           "url":FACILITY_URLS.get(fac,"")}
             else:
-                status["sources"][fac]={"ok":False,"count":len(fresh),"kept_seed":len(by_fac.get(fac,[])),"reason":f"below safety threshold {threshold}"}
-                print(f"[KEEP] {fac}: parser got {len(fresh)}, seed {len(by_fac.get(fac,[]))}")
+                status["sources"][fac]={"ok":False,"count":len(fresh),"kept_seed":len(old_items),
+                                           "output_count":len(old_items),"mode":"kept_baseline",
+                                           "reason":f"below safety threshold {threshold}"}
+                print(f"[KEEP] {fac}: parser got {len(fresh)}, seed {len(old_items)}")
         except Exception as e:
-            status["sources"][fac]={"ok":False,"kept_seed":len(by_fac.get(fac,[])),"reason":f"{type(e).__name__}: {e}"}
+            status["sources"][fac]={"ok":False,"kept_seed":len(old_items),"output_count":len(old_items),
+                                       "mode":"kept_baseline","reason":f"{type(e).__name__}: {e}"}
             print(f"[KEEP] {fac}: {type(e).__name__}: {e}")
 
     merged=[]
@@ -402,7 +462,14 @@ def main():
     for fac,arr in by_fac.items():
         if fac not in fac_order: merged.extend(arr)
     merged=assign_ids(dedupe(merged))
-    (DATA/"stores.json").write_text(json.dumps(merged,ensure_ascii=False,indent=2),encoding="utf-8")
+    output_counts=Counter(s["facility"] for s in merged)
+    status["total_records"]=len(merged)
+    status["facility_count"]=len(output_counts)
+    ordered_facilities=dict.fromkeys([*fac_order,*output_counts])
+    status["facility_counts"]={fac:output_counts[fac] for fac in ordered_facilities if output_counts[fac]}
+    payload=json.dumps(merged,ensure_ascii=False,indent=2)
+    (DATA/"stores.json").write_text(payload,encoding="utf-8")
+    (DATA/"stores.seed.json").write_text(payload,encoding="utf-8")
     (DATA/"update_status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"Wrote {len(merged)} total records")
 

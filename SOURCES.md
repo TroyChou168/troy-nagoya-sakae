@@ -1,4 +1,4 @@
-# 主要資料來源（2026-08-21 全館重新校對）
+# 主要資料來源（2026-08-23 盤查）
 
 本專案以各設施官方網站為第一來源。`data/stores.json` 每筆資料保留 `source_url`，搜尋結果可直接回官方頁複核。
 
@@ -17,6 +17,9 @@
 - 名古屋 PARCO: https://nagoya.parco.jp/floor/ ｜ https://nagoya.parco.jp/shop/?category_search=category
 - 名古屋 ZERO GATE: https://zerogate.parco.jp/nagoya/
 - RAYARD Hisaya-odori Park: https://mitsui-shopping-park.com/urban/hisaya/floorguide.html ｜ https://mitsui-shopping-park.com/urban/hisaya/
+- BINO 榮: https://bino.parco.jp/sakae/
+- Blossa: https://blossa.jp/shop/
+- Nadya Park: https://www.nadyapark.jp/shop/ ｜ https://www.nadyapark.jp/info/access.php
 
 ## 百貨／路面店
 
@@ -33,17 +36,17 @@
 - Apple 名古屋榮: https://www.apple.com/jp/retail/nagoyasakae/
 - Don Quijote 榮本店: https://www.donki.com/store/shop_detail.php?shop_id=240
 
-## 2026-08-21 深度補完方式
+## 2026-08-23 盤查方式
 
-這一輪不是只補單一缺漏品牌，而是重新檢查所有已收錄設施。可穩定取得「店名＋樓層」的設施，直接依官方 floor/shop directory 重建；名古屋榮三越則把官方各部門 `BRAND LIST` 一併納入品牌搜尋，因此部分紀錄代表「該樓層部門有販售此品牌」，不一定是獨立專櫃，結果卡會以「取扱品牌／BRAND LIST」標示，避免誤導。
+這一輪先逐館比較目前資料與上一個完整基準，再以官方 floor/shop directory 驗證大幅減少的設施。名古屋榮三越把官方各部門 `BRAND LIST` 一併納入品牌搜尋，因此部分紀錄代表「該樓層部門有販售此品牌」，不一定是獨立專櫃，結果卡會以「取扱品牌／BRAND LIST」標示，避免誤導。
 
 松坂屋正值 2026 年改裝期，官方樓層與品牌異動較大。本次以目前樓層頁、2026 品牌名單、餐廳頁與近期退店公告交叉補充；例如本館 1F Cartier 已於 2026-05-22 因改裝結束營業，因此沒有當作現行櫃位保留。
 
-## 自動更新策略
+## 更新與驗證策略
 
-GitHub Actions 每週執行 `scripts/update_stores.py`。PARCO 已改成逐館（東館／西館／南館／midi）、逐樓層抓官方頁，而不是只從總覽頁找連結；只有抓到的數量超過安全門檻時才替換該館資料。若官方改版、封鎖或回傳內容異常，則保留 `stores.seed.json`，避免整館資料被意外洗空。
+`scripts/update_stores.py` 會嘗試讀取官方頁，但更新結果只與既有資料合併，不會因單次抓取筆數不足而整館取代。`scripts/validate_data.py` 再檢查 ID、設施引用、逐館最低筆數、文件總數及常用搜尋。GitHub Actions 僅在上傳時執行驗證，不會在背景自動改寫名單。
 
-## 2026-08-21 LACHIC 全館逐樓核對
+## LACHIC 全館逐樓核對
 
 LACHIC 改為直接以官方樓層頁作為完整名單基準，而非只保留主要品牌：
 
